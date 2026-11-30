@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOYO STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1f2430;--mut:#6f7686;--pri:#4f66d8;--acc:#2a9d8f;--hot:#d9774a;--bd:#e6e8ee;--glass:rgba(255,255,255,.88);--h1:#4f66d8;--h2:#2a9d8f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141a;--card:#1b1e27;--tx:#e9ebf1;--mut:#8d93a5;--bd:#2a2e3a;--glass:rgba(27,30,39,.9);--h1:#27305c;--h2:#1b4a4d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141a;--card:#1b1e27;--tx:#e9ebf1;--mut:#8d93a5;--bd:#2a2e3a;--glass:rgba(27,30,39,.9);--h1:#27305c;--h2:#1b4a4d;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Cairo',Tahoma,sans-serif}
+button{font-family:inherit;transition:background .2s,transform .15s,opacity .2s}
+header{flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--glass);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px max(14px,calc((100% - 1100px)/2))}
+.logo{display:inline-flex;align-items:center;gap:8px;direction:ltr;white-space:nowrap;font-family:'Orbitron',Impact,sans-serif;font-weight:800;font-size:20px;color:var(--tx)}
+.lm{width:1.7em;height:1.7em;flex:none}.lw{display:flex;flex-direction:column;line-height:1}.lw .w{color:var(--acc)}.lw b{color:var(--pri)}.lw small{font-size:.42em;letter-spacing:.38em;color:var(--mut);font-weight:700;margin-top:4px}
+.hr{display:flex;gap:6px;align-items:center}
+.hb{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:7px 11px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.hb.p{background:var(--pri);color:#fff;border:0}
+.hero{text-align:center;padding:36px 16px 30px;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2));border-bottom:1px solid var(--bd)}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,6vw,42px);font-weight:900;line-height:1.25}
+.hero h1 span{color:var(--pri);font-family:'Orbitron',Impact,sans-serif;display:block;font-size:clamp(34px,9vw,60px);letter-spacing:2px;direction:ltr}
+.hero p{margin:0 auto 18px;max-width:520px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:var(--card);border:1px solid var(--bd);color:var(--mut);border-radius:20px;padding:5px 12px;font-size:13px}
+.bar{max-width:1100px;margin:0 auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:12px}
+.bar input{padding:12px 16px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:400 15px 'Cairo',sans-serif;outline:none}
+.bar input:focus{border-color:var(--pri)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:22px;padding:8px 18px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--pri);color:#fff;border-color:transparent}
+.grid{max-width:1100px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.10)}
+.cover{filter:saturate(.7);height:160px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:900;font-size:17px;line-height:1.2;position:relative;text-shadow:0 2px 8px rgba(0,0,0,.6);direction:ltr;text-align:left}
+.cover:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.28),transparent 45%),linear-gradient(to top,rgba(0,0,0,.65),transparent 60%)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover:before{z-index:1}.cover span.t{position:relative;z-index:2}.badge,.hot{z-index:2}
+.badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);border-radius:8px;padding:2px 9px;font-size:12px;font-weight:700}
+.hot{position:absolute;top:10px;right:10px;background:var(--hot);border-radius:8px;padding:2px 9px;font-size:11px;font-weight:700}
+.info{padding:12px;display:flex;flex-direction:column;gap:10px}
+.price{font-weight:900;font-size:19px;color:var(--acc)}.old{color:var(--mut);text-decoration:line-through;font-size:13px;margin-inline-start:6px;font-weight:400}
+.add{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:10px;font-weight:700;font-size:14px;cursor:pointer}
+.add:active{transform:scale(.97)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9;display:none}.ov.on{display:block}
+#drawer{position:fixed;z-index:30;inset:0;background:var(--bg);padding:24px 16px;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:none}#drawer.open{display:block}#drawer>*{max-width:520px;margin-inline:auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.q{display:flex;align-items:center;gap:8px}.q button{width:26px;height:26px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;font-weight:700}
+#items{min-height:60px}
+.pay label{display:block;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;margin-top:6px;font-size:14px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding:12px 0}
+.wa{display:block;width:100%;text-align:center;background:#25d366;color:#fff;border:0;text-decoration:none;border-radius:12px;padding:12px;font-weight:700;font-size:15px;cursor:pointer}
+#modal{position:fixed;z-index:30;inset:0;background:var(--bg);padding:24px 16px;padding-top:calc(24px + env(safe-area-inset-top,0px));overflow-y:auto;display:none}
+#modal>*{max-width:400px;margin-inline:auto}
+.dv{text-align:center;color:var(--mut);margin-top:14px;font-size:13px}
+#ap{position:fixed;z-index:30;inset:0;background:var(--bg);padding:24px 16px;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:none}#ap.on{display:block}#ap>*{max-width:480px;margin-inline:auto}
+.st{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column}.st b{font-size:18px;color:var(--acc)}.st span{font-size:12px;color:var(--mut)}
+.oc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:10px}
+.gbtn{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:15px;cursor:pointer}
+#om{position:fixed;z-index:12;top:50%;left:50%;transform:translate(-50%,-50%);width:min(380px,92%);background:var(--card);border-radius:20px;padding:20px;display:none;border:1px solid var(--bd)}
+#modal.on,#om.on{display:block}
+#om textarea{width:100%;height:170px;margin:10px 0;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:400 13px 'Cairo',sans-serif;resize:none}
+#om .wa{margin-top:8px}
+#modal input{width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:400 15px 'Cairo',sans-serif}
+.mt{display:flex;gap:8px;margin-bottom:6px}.mt .tab{flex:1}
+.err{color:#e5484d;font-size:13px;min-height:20px;margin-top:8px}
+.link{background:none;border:0;color:var(--pri);font-weight:700;cursor:pointer;padding:0}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(80px);background:#111;color:#fff;padding:10px 18px;border-radius:20px;z-index:60;transition:transform .25s;font-size:14px}
+#toast.on{transform:translateX(-50%)}
+@media(max-width:480px){.hb{padding:6px 9px;font-size:13px}.logo{font-size:17px}header{padding:8px 10px}}
+@keyframes pg{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bump{40%{transform:scale(1.2)}}
+#drawer.open,#modal.on,#ap.on{animation:pg .3s ease}
+.hero>*{animation:up .55s ease both}.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}
+.grid.go .card{animation:up .4s ease both}
+.grid.go .card:nth-child(2){animation-delay:.04s}.grid.go .card:nth-child(3){animation-delay:.08s}.grid.go .card:nth-child(4){animation-delay:.12s}.grid.go .card:nth-child(5){animation-delay:.16s}.grid.go .card:nth-child(6){animation-delay:.2s}.grid.go .card:nth-child(n+7){animation-delay:.24s}
+.bump{animation:bump .35s ease}
+.tab:hover,.hb:hover{opacity:.85}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{text-align:center;color:var(--mut);padding:24px 16px;font-size:13px;border-top:1px solid var(--bd);line-height:1.9}
+</style>
+</head>
+<body>
+<header>
+<span class="logo"><svg class="lm" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" style="fill:var(--pri)"/><rect x="5" y="12" width="30" height="17" rx="8.5" fill="#fff"/><path d="M13 16.5v7M9.5 20h7" stroke="#4f66d8" stroke-width="2.2" stroke-linecap="round"/><circle cx="26" cy="18.5" r="2" style="fill:var(--acc)"/><circle cx="30" cy="22.5" r="2" fill="#4f66d8"/></svg><span class="lw"><span class="w"><b>YO</b>YO</span><small>STORE</small></span></span>
+<div class="hr">
+<button class="hb" id="lg" onclick="toggleLang()"></button>
+<button class="hb" id="acct" onclick="acctClick()"></button>
+<button class="hb p" onclick="tog()">🛒 <span id="cnt">0</span></button>
+</div>
+</header>
+<section class="hero">
+<h1><b data-i="tag"></b></h1>
+<p data-i="sub"></p>
+<div class="chips"><span class="chip" data-i="c1"></span><span class="chip" data-i="c2"></span><span class="chip" data-i="c3"></span></div>
+</section>
+<div class="bar">
+<input id="q" data-ph="search" oninput="draw()">
+<div class="tabs" id="tabs"></div>
+</div>
+<main class="grid go" id="grid"></main>
+<footer><div>💳 Visa • 📱 Vodafone Cash • ⚡ InstaPay</div><div dir="ltr">WhatsApp: 01067269683</div><div>© YOYO STORE</div></footer>
+
+<div class="ov" id="ov" onclick="closeAll()"></div>
+<aside id="drawer">
+<div class="row" style="border:0"><b style="font-size:18px" data-i="yc"></b><button class="hb" onclick="tog()" data-i="back"></button></div>
+<div id="items"></div>
+<div class="pay"><b data-i="pay"></b>
+<label><input type="radio" name="pm" value="Visa" checked> 💳 <span data-i="visa"></span></label>
+<label><input type="radio" name="pm" value="Vodafone Cash"> 📱 <span data-i="voda"></span></label>
+<label><input type="radio" name="pm" value="InstaPay"> ⚡ <span data-i="insta"></span></label></div>
+<div class="total"><span data-i="total"></span><span id="tot"></span></div>
+<button class="wa" onclick="checkout()" data-i="co"></button>
+</aside>
+
+<div id="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px"><span class="logo" style="font-size:26px"><svg class="lm" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" style="fill:var(--pri)"/><rect x="5" y="12" width="30" height="17" rx="8.5" fill="#fff"/><path d="M13 16.5v7M9.5 20h7" stroke="#4f66d8" stroke-width="2.2" stroke-linecap="round"/><circle cx="26" cy="18.5" r="2" style="fill:var(--acc)"/><circle cx="30" cy="22.5" r="2" fill="#4f66d8"/></svg><span class="lw"><span class="w"><b>YO</b>YO</span><small>STORE</small></span></span><button class="hb" onclick="closeAll()" data-i="back"></button></div><div id="gbox"></div><div class="err" id="gm" style="text-align:center"></div><div class="dv" data-i="or"></div>
+<div class="mt"><button class="tab" id="tl" onclick="mode('login')"></button><button class="tab" id="ts" onclick="mode('signup')"></button></div>
+<div id="nmw"><input id="nm" data-ph="name"></div>
+<input id="em" type="email" data-ph="email" dir="ltr">
+<input id="pw" type="password" data-ph="pass" dir="ltr">
+<div class="err" id="err"></div>
+<button class="wa" id="go" style="background:var(--pri)" onclick="submitAuth()"></button>
+</div>
+<div id="ap"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><span class="logo" style="font-size:26px"><svg class="lm" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" style="fill:var(--pri)"/><rect x="5" y="12" width="30" height="17" rx="8.5" fill="#fff"/><path d="M13 16.5v7M9.5 20h7" stroke="#4f66d8" stroke-width="2.2" stroke-linecap="round"/><circle cx="26" cy="18.5" r="2" style="fill:var(--acc)"/><circle cx="30" cy="22.5" r="2" fill="#4f66d8"/></svg><span class="lw"><span class="w"><b>YO</b>YO</span><small>STORE</small></span></span><button class="hb" onclick="closeAll()" data-i="back"></button></div><div id="apc"></div></div>
+<div id="om"><b style="font-size:18px" data-i="oh"></b><textarea id="ot" readonly></textarea><div style="font-size:13px;color:var(--mut)" data-i="ohint"></div><button class="wa" style="background:var(--pri)" onclick="copyOrder()" data-i="ocopy"></button><a class="wa" id="wl" href="https://wa.me/201067269683" target="_blank" rel="noopener" data-i="oopen"></a></div>
+<div id="toast"></div>
+
+<script>
+var WA="201067269683";
+var G=[
+["God of War Ragnarök","PS5",1350,1600,"#c0392b,#2c3e50",0],
+["Spider-Man 2","PS5",1450,null,"#e74c3c,#1a1a6e",0],
+["EA FC 25","PS5",1200,1500,"#16a085,#0b3d2e",0],
+["Horizon Forbidden West","PS5",1250,null,"#e67e22,#0e4d64",0],
+["Astro Bot","PS5",1300,null,"#3498db,#1b2a6b",0],
+["Final Fantasy VII Rebirth","PS5",1400,1700,"#2ecc71,#123524",0],
+["Mortal Kombat 1","PS5",1100,1400,"#e74c3c,#111",0],
+["Gran Turismo 7","PS4",650,900,"#2980b9,#0a1f44",0],
+["The Last of Us Part II","PS4",550,750,"#7f8c8d,#2c3e1f",0],
+["Call of Duty","PS4",1100,1400,"#34495e,#111",0],
+["Ghost of Tsushima","PS4",600,850,"#c0392b,#3d1a1a",0],
+["Bloodborne","PS4",350,500,"#7b1e3a,#14080e",0],
+["Uncharted Collection","PS4",450,600,"#d68910,#3b2606",0],
+["GTA V","PC",450,650,"#27ae60,#0b2e1a",1],
+["Red Dead Redemption 2","PC",700,1000,"#a0522d,#3b1d0e",1],
+["Elden Ring","PC",1100,1300,"#d4a017,#3a2a05",1],
+["Cyberpunk 2077","PC",900,1200,"#f1c40f,#8e44ad",1],
+["EA FC 25","PC",1150,1450,"#16a085,#0b3d2e",1],
+["Hogwarts Legacy","PC",1000,1400,"#8e44ad,#1b1040",1],
+["Black Myth: Wukong","PC",1200,1500,"#e67e22,#2a1305",1],
+["Baldur’s Gate 3","PC",1250,1500,"#9b59b6,#1c1030",0],
+["Minecraft","PC",600,800,"#4caf50,#3e2723",0],
+["FIFA 23","PC",500,800,"#1abc9c,#0a2e2a",0],
+["Resident Evil 4","PC",700,1000,"#c0392b,#1a0a0a",0],
+["Forza Horizon 5","PC",850,1100,"#f39c12,#1a3a6b",0],
+["The Witcher 3","PC",350,550,"#95a5a6,#2c3e50",0],
+["Counter-Strike 2 Prime","PC",300,null,"#f1c40f,#34495e",0],
+["Assassin’s Creed Shadows","PC",1300,1600,"#8e1b1b,#1a1a1a",0]
+];
+var T={ar:{tag:"عالم ألعاب PlayStation و PC",sub:"أحدث الألعاب بأسعار مميزة وتسليم سريع وضمان على كل لعبة",c1:"🚚 تسليم سريع",c2:"✅ ألعاب أصلية",c3:"💬 دعم واتساب",search:"ابحث: اسم اللعبة أو اختصارها (GTA, FIFA...)",all:"الكل",best:"🔥 الأكثر مبيعًا PC",add:"أضف للسلة",egp:"ج.م",yc:"سلتك",pay:"طريقة الدفع",visa:"فيزا",voda:"فودافون كاش",insta:"إنستا باي",total:"الإجمالي",co:"إتمام الطلب عبر واتساب",empty:"السلة فاضية",none:"مفيش نتائج 🔍",login:"تسجيل الدخول",signup:"إنشاء حساب",logout:"خروج",name:"الاسم",email:"البريد الإلكتروني",pass:"كلمة المرور",hi:"أهلاً",added:"تمت الإضافة للسلة ✅",e1:"املأ كل الحقول",e2:"كلمة المرور 6 أحرف على الأقل",e3:"الحساب موجود، سجّل دخول",e4:"بيانات الدخول غلط",e5:"سجّل دخولك الأول لإتمام الطلب",hot:"🔥 الأكثر مبيعًا",lang:"English",back:"رجوع للمتجر",mem:"عضو منذ",ords:"الطلبات",spent:"إجمالي المشتريات",myo:"طلباتي ومشترياتي",noo:"لسه معملتش أي طلب",sent:"أُرسل عبر واتساب",pmn:"الدفع",or:"أو",gcont:"المتابعة بحساب جوجل",gno:"تسجيل جوجل غير مفعّل بعد: محتاج Client ID من Google Cloud ورابط موقعك الحقيقي",oh:"تفاصيل طلبك",ohint:"اتنسخ الطلب تلقائيًا. افتح واتساب والصقه في المحادثة وابعته.",ocopy:"نسخ الطلب",oopen:"فتح واتساب وإرسال الطلب",copied:"تم النسخ ✅",wm:"أهلاً، أنا",wo:"عايز أطلب:",wt:"الإجمالي",wp:"طريقة الدفع"},
+en:{tag:"Your PlayStation & PC Games World",sub:"Latest games at great prices, fast delivery and a warranty on every game",c1:"🚚 Fast delivery",c2:"✅ Genuine games",c3:"💬 WhatsApp support",search:"Search by name or shorthand (GTA, FIFA...)",all:"All",best:"🔥 PC Best Sellers",add:"Add to cart",egp:"EGP",yc:"Your cart",pay:"Payment method",visa:"Visa",voda:"Vodafone Cash",insta:"InstaPay",total:"Total",co:"Checkout via WhatsApp",empty:"Your cart is empty",none:"No results 🔍",login:"Log in",signup:"Sign up",logout:"Log out",name:"Name",email:"Email",pass:"Password",hi:"Hi",added:"Added to cart ✅",e1:"Please fill in all fields",e2:"Password must be at least 6 characters",e3:"Account exists, please log in",e4:"Wrong email or password",e5:"Please log in first to checkout",hot:"🔥 Best seller",lang:"العربية",back:"Back to store",mem:"Member since",ords:"Orders",spent:"Total spent",myo:"My orders & purchases",noo:"You have no orders yet",sent:"Sent via WhatsApp",pmn:"Payment",or:"or",gcont:"Continue with Google",gno:"Google sign-in is not enabled yet: it needs a Google Cloud Client ID and your live site URL",oh:"Your order",ohint:"Order copied automatically. Open WhatsApp, paste it in the chat and send.",ocopy:"Copy order",oopen:"Open WhatsApp & send order",copied:"Copied ✅",wm:"Hi, I’m",wo:"I’d like to order:",wt:"Total",wp:"Payment"}};
+var lang="ar",plat="best",cart={},user=null,am="login";
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function t(k){return T[lang][k]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var e=document.getElementById("toast");e.textContent=m;e.classList.add("on");clearTimeout(window._t);window._t=setTimeout(function(){e.classList.remove("on")},1600)}
+function toggleLang(){setLang(window.lang=="ar"?"en":"ar")}
+function setLang(l){lang=l;ls("yy_lang",l);var h=document.documentElement;h.lang=l;h.dir=l=="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i)});
+document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
+document.getElementById("lg").textContent="🌐 "+t("lang");
+tabs();draw();upd();acctUI();mode(am)}
+function tabs(){var a=[["all",t("all")],["best",t("best")],["PS5","PS5"],["PS4","PS4"],["PC","PC"]];
+document.getElementById("tabs").innerHTML=a.map(function(x){return '<button class="tab'+(x[0]==plat?' on':'')+'" onclick="setP(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")}
+function setP(p){plat=p;tabs();var g=document.getElementById("grid");g.classList.remove("go");void g.offsetWidth;g.classList.add("go");draw()}
+function slug(n){return n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function card(g,i){return '<div class="card"><div class="cover" style="background:linear-gradient(160deg,'+g[4]+')"><img src="images/'+slug(g[0])+'-'+g[1].toLowerCase()+'.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="badge">'+g[1]+'</span>'+(g[5]?'<span class="hot">'+t("hot")+'</span>':'')+'<span class="t">'+esc(g[0])+'</span></div><div class="info"><div class="price">'+g[2]+' '+t("egp")+(g[3]?'<span class="old">'+g[3]+'</span>':'')+'</div><button class="add" onclick="add('+i+')">'+t("add")+'</button></div></div>'}
+var AL={
+"God of War Ragnarök":"gow gowr god war kratos ragnarok جود اوف وار جاد اوف وار كريتوس",
+"Spider-Man 2":"spiderman spider man marvel سبايدر مان سبايدرمان الرجل العنكبوت",
+"EA FC 25":"fifa fifa25 fc25 ea fc football soccer فيفا اف سي كورة",
+"Horizon Forbidden West":"hfw horizon هورايزن",
+"Astro Bot":"astrobot استرو بوت",
+"Final Fantasy VII Rebirth":"ff7 ffvii ff 7 rebirth فاينل فانتزي",
+"Mortal Kombat 1":"mk mk1 mortal kombat مورتال كومبات",
+"Gran Turismo 7":"gt7 gt gran turismo racing جران توريزمو سباق",
+"The Last of Us Part II":"tlou tlou2 last of us part 2 لاست اوف اس",
+"Call of Duty":"cod كول اوف ديوتي كود",
+"Ghost of Tsushima":"got tsushima جوست اوف تسوشيما",
+"Bloodborne":"bb بلاد بورن",
+"Uncharted Collection":"uncharted انشارتد",
+"GTA V":"gta gta5 gta 5 grand theft auto جتا جي تي اي جي تي ايه",
+"Red Dead Redemption 2":"rdr rdr2 red dead ريد ديد",
+"Elden Ring":"er elden الدن رينج",
+"Cyberpunk 2077":"cp2077 cp77 cyberpunk سايبر بانك",
+"Hogwarts Legacy":"hl harry potter هاري بوتر هوجورتس",
+"Black Myth: Wukong":"wukong bmw black myth ووكونج بلاك ميث",
+"Baldur’s Gate 3":"bg3 baldurs gate بالدرز جيت",
+"Minecraft":"mc ماين كرافت ماينكرافت",
+"FIFA 23":"fifa fifa23 فيفا",
+"Resident Evil 4":"re4 resident evil ريزدنت ايفل",
+"Forza Horizon 5":"fh5 forza racing فورزا سباق",
+"The Witcher 3":"tw3 witcher ويتشر",
+"Counter-Strike 2 Prime":"cs2 csgo cs counter strike كاونتر سترايك",
+"Assassin’s Creed Shadows":"ac ac shadows assassins creed اساسنز كريد"};
+function nz(x){return x.normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f]/g,"").toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^a-z0-9\u0600-\u06ff ]+/g," ").replace(/\s+/g," ").trim()}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=1;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
+function hay(g){if(!g._h){var n=nz(g[0]),a=nz(AL[g[0]]||""),pl=g[1].toLowerCase(),all=n.split(" ").filter(Boolean),ac1=all.map(function(x){return x[0]}).join(""),ac2=all.filter(function(x){return x!="of"&&x!="the"}).map(function(x){return x[0]}).join("");g._h={n:n,f:n+" "+a+" "+pl+" "+ac1+" "+ac2,c:(n+a+pl).replace(/ /g,"")+ac1+ac2,w:(n+" "+a+" "+pl).split(" ").filter(Boolean)}}return g._h}
+function sc(g,q){var h=hay(g),c=q.replace(/ /g,"");if(h.n.indexOf(q)==0)return 5;if(h.n.indexOf(q)>=0)return 4;if(c.length>1&&h.c.indexOf(c)>=0)return 3;
+var tk=q.split(" "),s=3;for(var k=0;k<tk.length;k++){var x=tk[k];if(h.f.indexOf(x)>=0)continue;var ok=false;if(x.length>=4){var th=x.length>=7?2:1;for(var j=0;j<h.w.length&&!ok;j++){if(lev(x,h.w[j].slice(0,x.length))<=th)ok=true}}if(!ok)return 0;s=2}return s}
+function draw(){var q=nz(document.getElementById("q").value),L=[];
+G.forEach(function(g,i){var ok=plat=="all"||(plat=="best"?g[5]:g[1]==plat);if(!ok)return;var v=q?sc(g,q):1;if(v)L.push([v,i])});
+if(q)L.sort(function(x,y){return y[0]-x[0]||x[1]-y[1]});
+var h=L.map(function(x){return card(G[x[1]],x[1])}).join("");
+document.getElementById("grid").innerHTML=h||'<div class="empty">'+t("none")+'</div>'}
+function add(i){cart[i]=(cart[i]||0)+1;upd();toast(t("added"));var c=document.getElementById("cnt").parentNode;c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];upd()}
+function tog(){document.getElementById("drawer").classList.toggle("open");document.getElementById("ov").classList.toggle("on",document.getElementById("drawer").classList.contains("open"))}
+function closeAll(){try{if(location.hash=="#login")history.replaceState(null,"",location.pathname+location.search)}catch(e){}document.getElementById("drawer").classList.remove("open");document.getElementById("modal").classList.remove("on");document.getElementById("om").classList.remove("on");document.getElementById("ap").classList.remove("on");document.getElementById("ov").classList.remove("on")}
+function upd(){var tot=0,n=0,h="";
+Object.keys(cart).forEach(function(i){var g=G[i],q=cart[i];tot+=g[2]*q;n+=q;h+='<div class="row"><span style="direction:ltr;unicode-bidi:plaintext">'+esc(g[0])+' <small>('+g[1]+')</small><br><b>'+g[2]+' '+t("egp")+'</b></span><span class="q"><button onclick="chg('+i+',-1)">−</button><b>'+q+'</b><button onclick="chg('+i+',1)">+</button></span></div>'});
+document.getElementById("cnt").textContent=n;
+document.getElementById("items").innerHTML=h||'<div class="empty">'+t("empty")+'</div>';
+document.getElementById("tot").textContent=tot+" "+t("egp")}
+function pm(){return document.querySelector('input[name="pm"]:checked').value}
+function checkout(){if(!Object.keys(cart).length){toast(t("empty"));return}
+if(!user){openModal("login");toast(t("e5"));return}
+var tot=0,m=t("wm")+" "+user.name+" ("+user.email+")\n"+t("wo")+"\n";
+Object.keys(cart).forEach(function(i){var g=G[i];tot+=g[2]*cart[i];m+="- "+g[0]+" ("+g[1]+") x"+cart[i]+" = "+g[2]*cart[i]+" "+t("egp")+"\n"});
+m+=t("wt")+": "+tot+" "+t("egp")+"\n"+t("wp")+": "+pm();
+var O=orders();O.unshift({id:"YY"+Date.now().toString().slice(-6),d:Date.now(),tot:tot,pm:pm(),it:Object.keys(cart).map(function(i){return{n:G[i][0],p:G[i][1],q:cart[i],pr:G[i][2]}})});ls("yy_orders_"+user.email,JSON.stringify(O));
+var url="https://wa.me/"+WA+"?text="+encodeURIComponent(m);var w=null;try{w=window.open(url,"_blank")}catch(e){}if(!w){document.getElementById("ot").value=m;document.getElementById("wl").href=url;document.getElementById("drawer").classList.remove("open");document.getElementById("om").classList.add("on");document.getElementById("ov").classList.add("on");copyOrder()}cart={};upd()}
+function copyOrder(){var e=document.getElementById("ot");e.focus();e.select();try{navigator.clipboard.writeText(e.value)}catch(x){}try{document.execCommand("copy")}catch(x){}toast(t("copied"))}
+function acctUI(){document.getElementById("acct").textContent=user?"👤 "+user.name.split(" ")[0]:"👤 "+t("login")}
+function acctClick(){if(user)openAcct();else openModal("login")}
+function logout(){user=null;ls("yy_user","");acctUI();closeAll();toast(t("logout")+" ✓")}
+function orders(){try{return JSON.parse(ls("yy_orders_"+user.email)||"[]")}catch(e){return[]}}
+function fd(d){return new Date(d).toLocaleDateString(lang=="ar"?"ar-EG":"en-GB")}
+function openAcct(){if(!user){openModal("login");return}document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("on");renderAcct();document.getElementById("ap").classList.add("on")}
+function renderAcct(){var O=orders(),sp=0;O.forEach(function(o){sp+=o.tot});
+var h='<div style="text-align:center"><div style="width:76px;height:76px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center">'+esc(user.name.charAt(0).toUpperCase())+'</div><b style="font-size:20px">'+esc(user.name)+'</b><div dir="ltr" style="color:var(--mut);font-size:14px">'+esc(user.email)+(user.g?' • Google':'')+'</div><div style="color:var(--mut);font-size:13px;margin-top:4px">'+t("mem")+": "+(user.since?fd(user.since):"-")+'</div></div>';
+h+='<div style="display:flex;gap:10px;margin:18px auto"><div class="st"><b>'+O.length+'</b><span>'+t("ords")+'</span></div><div class="st"><b>'+sp+' '+t("egp")+'</b><span>'+t("spent")+'</span></div></div><b>'+t("myo")+'</b>';
+h+=O.length?O.map(function(o){return '<div class="oc"><div style="display:flex;justify-content:space-between"><b dir="ltr">#'+o.id+'</b><span style="color:var(--mut);font-size:13px">'+fd(o.d)+'</span></div>'+o.it.map(function(x){return '<div style="font-size:14px;direction:ltr;unicode-bidi:plaintext;margin-top:4px">'+esc(x.n)+' ('+x.p+') ×'+x.q+' — '+x.pr*x.q+' '+t("egp")+'</div>'}).join("")+'<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:14px"><span>'+t("pmn")+': '+esc(o.pm)+'</span><b style="color:var(--acc)">'+o.tot+' '+t("egp")+'</b></div><div style="color:var(--mut);font-size:12px;margin-top:4px">'+t("sent")+' ✅</div></div>'}).join(""):'<div class="empty" style="padding:24px">'+t("noo")+'</div>';
+h+='<button class="wa" style="background:#e5484d;margin-top:18px" onclick="logout()">'+t("logout")+'</button>';
+document.getElementById("apc").innerHTML=h}
+function openModal(m){mode(m);document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("on");document.getElementById("modal").classList.add("on");try{history.replaceState(null,"","#login")}catch(e){}}
+function mode(m){am=m;var s=m=="signup";
+document.getElementById("nmw").style.display=s?"block":"none";
+document.getElementById("tl").className="tab"+(s?"":" on");document.getElementById("ts").className="tab"+(s?" on":"");
+document.getElementById("tl").textContent=t("login");document.getElementById("ts").textContent=t("signup");
+document.getElementById("go").textContent=s?t("signup"):t("login");document.getElementById("err").textContent="";gInit()}
+var GCID="";function gMsg(){document.getElementById("gm").textContent=t("gno");toast(t("gno"))}
+function gInit(){var b=document.getElementById("gbox");
+if(!GCID){b.innerHTML='<button class="gbtn" onclick="gMsg()"><svg width="20" height="20" viewBox="0 0 48 48" style="vertical-align:middle"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>  '+t("gcont")+'</button>';return}
+if(window.google&&google.accounts){b.innerHTML="";google.accounts.id.initialize({client_id:GCID,callback:gCb});google.accounts.id.renderButton(b,{theme:"outline",size:"large",width:360,text:"continue_with"})}
+else if(!window._gs){window._gs=1;var s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=gInit;document.head.appendChild(s)}}
+function gCb(r){try{var p=JSON.parse(decodeURIComponent(escape(atob(r.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))));var sk="yy_s_"+p.email;if(!ls(sk))ls(sk,Date.now());user={name:p.name||p.email,email:p.email,since:+ls(sk),g:1};ls("yy_user",JSON.stringify(user));acctUI();closeAll();toast(t("hi")+" "+user.name)}catch(e){toast(t("e4"))}}
+async function hash(s){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
+function users(){try{return JSON.parse(ls("yy_users")||"{}")}catch(e){return{}}}
+async function submitAuth(){var nm=document.getElementById("nm").value.trim(),em=document.getElementById("em").value.trim().toLowerCase(),pw=document.getElementById("pw").value,er=document.getElementById("err"),U=users();
+if(!em||!pw||(am=="signup"&&!nm)){er.textContent=t("e1");return}
+var h=await hash(pw);
+if(am=="signup"){if(pw.length<6){er.textContent=t("e2");return}if(U[em]){er.textContent=t("e3");return}var d=Date.now();U[em]={name:nm,h:h,d:d};ls("yy_users",JSON.stringify(U));user={name:nm,email:em,since:d}}
+else{if(!U[em]||U[em].h!=h){er.textContent=t("e4");return}user={name:U[em].name,email:em,since:U[em].d}}
+ls("yy_user",JSON.stringify(user));acctUI();closeAll();toast(t("hi")+" "+user.name+" 👋")}
+try{var u=ls("yy_user");if(u)user=JSON.parse(u)}catch(e){}
+setLang(ls("yy_lang")||"ar");if(location.hash=="#login"&&!user)openModal("login");window.addEventListener("hashchange",function(){if(location.hash=="#login"&&!user)openModal("login");else if(location.hash!="#login")document.getElementById("modal").classList.remove("on")});
+</script>
+</body>
+</html>
