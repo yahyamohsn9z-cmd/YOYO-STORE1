@@ -16,9 +16,10 @@ button{font-family:inherit;transition:background .2s,transform .15s,opacity .2s}
 header{flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--glass);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px max(14px,calc((100% - 1100px)/2))}
 .logo{display:inline-flex;align-items:center;gap:8px;direction:ltr;white-space:nowrap;font-family:'Orbitron',Impact,sans-serif;font-weight:800;font-size:20px;color:var(--tx)}
 .lm{width:1.7em;height:1.7em;flex:none}.lw{display:flex;flex-direction:column;line-height:1}.lw .w{color:var(--acc)}.lw b{color:var(--pri)}.lw small{font-size:.42em;letter-spacing:.38em;color:var(--mut);font-weight:700;margin-top:4px}
-.hr{display:flex;gap:6px;align-items:center}
+.hr{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .hb{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:7px 11px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 .hb.p{background:var(--pri);color:#fff;border:0}
+.hb.adm-h{background:var(--acc);color:#fff;border:0}
 .hero{text-align:center;padding:36px 16px 30px;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2));border-bottom:1px solid var(--bd)}
 .hero h1{margin:0 0 10px;font-size:clamp(26px,6vw,42px);font-weight:900;line-height:1.25}
 .hero h1 span{color:var(--pri);font-family:'Orbitron',Impact,sans-serif;display:block;font-size:clamp(34px,9vw,60px);letter-spacing:2px;direction:ltr}
@@ -50,6 +51,9 @@ header{flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5
 .q{display:flex;align-items:center;gap:8px}.q button{width:26px;height:26px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;font-weight:700}
 #items{min-height:60px}
 .pay label{display:block;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;margin-top:6px;font-size:14px;cursor:pointer}
+.g-input{width:100%;margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:400 14px 'Cairo',sans-serif;outline:none}
+.g-input:focus{border-color:var(--pri)}
+.g-note{margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--card);border:1px dashed var(--pri);font-size:13px;line-height:1.6;color:var(--tx)}
 .total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding:12px 0}
 .wa{display:block;width:100%;text-align:center;background:#25d366;color:#fff;border:0;text-decoration:none;border-radius:12px;padding:12px;font-weight:700;font-size:15px;cursor:pointer}
 #modal{position:fixed;z-index:30;inset:0;background:var(--bg);padding:24px 16px;padding-top:calc(24px + env(safe-area-inset-top,0px));overflow-y:auto;display:none}
@@ -67,7 +71,7 @@ header{flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5
 #modal input{width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:400 15px 'Cairo',sans-serif}
 .mt{display:flex;gap:8px;margin-bottom:6px}.mt .tab{flex:1}
 .err{color:#e5484d;font-size:13px;min-height:20px;margin-top:8px}
-.link{background:none;border:0;color:var(--pri);font-weight:700;cursor:pointer;padding:0}
+.link{background:none;border:0;color:var(--pri);font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
 #toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(80px);background:#111;color:#fff;padding:10px 18px;border-radius:20px;z-index:60;transition:transform .25s;font-size:14px}
 #toast.on{transform:translateX(-50%)}
 @media(max-width:480px){.hb{padding:6px 9px;font-size:13px}.logo{font-size:17px}header{padding:8px 10px}}
@@ -89,6 +93,7 @@ footer{text-align:center;color:var(--mut);padding:24px 16px;font-size:13px;borde
 <span class="logo"><svg class="lm" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" style="fill:var(--pri)"/><rect x="5" y="12" width="30" height="17" rx="8.5" fill="#fff"/><path d="M13 16.5v7M9.5 20h7" stroke="#4f66d8" stroke-width="2.2" stroke-linecap="round"/><circle cx="26" cy="18.5" r="2" style="fill:var(--acc)"/><circle cx="30" cy="22.5" r="2" fill="#4f66d8"/></svg><span class="lw"><span class="w"><b>YO</b>YO</span><small>STORE</small></span></span>
 <div class="hr">
 <button class="hb" id="lg" onclick="toggleLang()"></button>
+<button class="hb adm-h" id="admBtn" style="display:none" onclick="openAdm()">🛠</button>
 <button class="hb" id="acct" onclick="acctClick()"></button>
 <button class="hb p" onclick="tog()">🛒 <span id="cnt">0</span></button>
 </div>
@@ -113,6 +118,7 @@ footer{text-align:center;color:var(--mut);padding:24px 16px;font-size:13px;borde
 <label><input type="radio" name="pm" value="Visa" checked> 💳 <span data-i="visa"></span></label>
 <label><input type="radio" name="pm" value="Vodafone Cash"> 📱 <span data-i="voda"></span></label>
 <label><input type="radio" name="pm" value="InstaPay"> ⚡ <span data-i="insta"></span></label></div>
+<div id="guestBox"></div>
 <div class="total"><span data-i="total"></span><span id="tot"></span></div>
 <button class="wa" onclick="checkout()" data-i="co"></button>
 </aside>
@@ -134,7 +140,9 @@ footer{text-align:center;color:var(--mut);padding:24px 16px;font-size:13px;borde
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-var WA="201067269683";
+var ADMIN = "yahyamohsn9z@gmail.com";
+var WA = "201067269683";
+
 var G=[
 ["God of War Ragnarök","PS5",1350,1600,"#c0392b,#2c3e50",0],
 ["Spider-Man 2","PS5",1450,null,"#e74c3c,#1a1a6e",0],
@@ -165,8 +173,8 @@ var G=[
 ["Counter-Strike 2 Prime","PC",300,null,"#f1c40f,#34495e",0],
 ["Assassin’s Creed Shadows","PC",1300,1600,"#8e1b1b,#1a1a1a",0]
 ];
-var T={ar:{tag:"عالم ألعاب PlayStation و PC",sub:"أحدث الألعاب بأسعار مميزة وتسليم سريع وضمان على كل لعبة",c1:"🚚 تسليم سريع",c2:"✅ ألعاب أصلية",c3:"💬 دعم واتساب",search:"ابحث: اسم اللعبة أو اختصارها (GTA, FIFA...)",all:"الكل",best:"🔥 الأكثر مبيعًا PC",add:"أضف للسلة",egp:"ج.م",yc:"سلتك",pay:"طريقة الدفع",visa:"فيزا",voda:"فودافون كاش",insta:"إنستا باي",total:"الإجمالي",co:"إتمام الطلب عبر واتساب",empty:"السلة فاضية",none:"مفيش نتائج 🔍",login:"تسجيل الدخول",signup:"إنشاء حساب",logout:"خروج",name:"الاسم",email:"البريد الإلكتروني",pass:"كلمة المرور",hi:"أهلاً",added:"تمت الإضافة للسلة ✅",e1:"املأ كل الحقول",e2:"كلمة المرور 6 أحرف على الأقل",e3:"الحساب موجود، سجّل دخول",e4:"بيانات الدخول غلط",e5:"سجّل دخولك الأول لإتمام الطلب",hot:"🔥 الأكثر مبيعًا",lang:"English",back:"رجوع للمتجر",mem:"عضو منذ",ords:"الطلبات",spent:"إجمالي المشتريات",myo:"طلباتي ومشترياتي",noo:"لسه معملتش أي طلب",sent:"أُرسل عبر واتساب",wid:"رقم الطلب",pend:"قيد التأكيد",pendhint:"بعد ما تدفع ونأكد الدفع، الطلب هيظهر في طلباتك السابقة.",done:"طلباتي السابقة (مؤكدة)",refresh:"🔄 تحديث الحالة",conf:"✅ تم تأكيد الدفع",cancel:"حذف",adm:"لوحة الإدارة",cbtn:"تأكيد الدفع",ubtn:"إلغاء التأكيد",rev:"إيرادات مؤكدة",conf2:"مؤكدة",eg:"حصلت مشكلة، حاول تاني",pmn:"الدفع",or:"أو",gcont:"المتابعة بحساب جوجل",gno:"تسجيل جوجل غير مفعّل بعد: محتاج Client ID من Google Cloud ورابط موقعك الحقيقي",oh:"تفاصيل طلبك",ohint:"اتنسخ الطلب تلقائيًا. افتح واتساب والصقه في المحادثة وابعته.",ocopy:"نسخ الطلب",oopen:"فتح واتساب وإرسال الطلب",copied:"تم النسخ ✅",wm:"أهلاً، أنا",wo:"عايز أطلب:",wt:"الإجمالي",wp:"طريقة الدفع"},
-en:{tag:"Your PlayStation & PC Games World",sub:"Latest games at great prices, fast delivery and a warranty on every game",c1:"🚚 Fast delivery",c2:"✅ Genuine games",c3:"💬 WhatsApp support",search:"Search by name or shorthand (GTA, FIFA...)",all:"All",best:"🔥 PC Best Sellers",add:"Add to cart",egp:"EGP",yc:"Your cart",pay:"Payment method",visa:"Visa",voda:"Vodafone Cash",insta:"InstaPay",total:"Total",co:"Checkout via WhatsApp",empty:"Your cart is empty",none:"No results 🔍",login:"Log in",signup:"Sign up",logout:"Log out",name:"Name",email:"Email",pass:"Password",hi:"Hi",added:"Added to cart ✅",e1:"Please fill in all fields",e2:"Password must be at least 6 characters",e3:"Account exists, please log in",e4:"Wrong email or password",e5:"Please log in first to checkout",hot:"🔥 Best seller",lang:"العربية",back:"Back to store",mem:"Member since",ords:"Orders",spent:"Total spent",myo:"My orders & purchases",noo:"You have no orders yet",sent:"Sent via WhatsApp",wid:"Order ID",pend:"Awaiting confirmation",pendhint:"Once you pay and we confirm the payment, the order will move to your previous orders.",done:"My previous orders (confirmed)",refresh:"🔄 Refresh status",conf:"✅ Payment confirmed",cancel:"Remove",adm:"Admin panel",cbtn:"Confirm payment",ubtn:"Undo confirmation",rev:"Confirmed revenue",conf2:"Confirmed",eg:"Something went wrong, try again",pmn:"Payment",or:"or",gcont:"Continue with Google",gno:"Google sign-in is not enabled yet: it needs a Google Cloud Client ID and your live site URL",oh:"Your order",ohint:"Order copied automatically. Open WhatsApp, paste it in the chat and send.",ocopy:"Copy order",oopen:"Open WhatsApp & send order",copied:"Copied ✅",wm:"Hi, I’m",wo:"I’d like to order:",wt:"Total",wp:"Payment"}};
+var T={ar:{tag:"عالم ألعاب PlayStation و PC",sub:"أحدث الألعاب بأسعار مميزة وتسليم سريع وضمان على كل لعبة",c1:"🚚 تسليم سريع",c2:"✅ ألعاب أصلية",c3:"💬 دعم واتساب",search:"ابحث: اسم اللعبة أو اختصارها (GTA, FIFA...)",all:"الكل",best:"🔥 الأكثر مبيعًا PC",add:"أضف للسلة",egp:"ج.م",yc:"سلتك",pay:"طريقة الدفع",visa:"فيزا",voda:"فودافون كاش",insta:"إنستا باي",total:"الإجمالي",co:"إتمام الطلب عبر واتساب",empty:"السلة فاضية",none:"مفيش نتائج 🔍",login:"تسجيل الدخول",signup:"إنشاء حساب",logout:"خروج",name:"الاسم",email:"البريد الإلكتروني",pass:"كلمة المرور",hi:"أهلاً",added:"تمت الإضافة للسلة ✅",e1:"املأ كل الحقول",e2:"كلمة المرور 6 أحرف على الأقل",e3:"الحساب موجود، سجّل دخول",e4:"بيانات الدخول غلط",e5:"سجّل دخولك الأول لإتمام الطلب",hot:"🔥 الأكثر مبيعًا",lang:"English",back:"رجوع للمتجر",mem:"عضو منذ",ords:"الطلبات",spent:"إجمالي المشتريات",myo:"طلباتي ومشترياتي",noo:"لسه معملتش أي طلب",sent:"أُرسل عبر واتساب",wid:"رقم الطلب",pend:"قيد التأكيد",pendhint:"بعد ما تدفع ونأكد الدفع، الطلب هيظهر في طلباتك السابقة.",done:"طلباتي السابقة (مؤكدة)",refresh:"🔄 تحديث الحالة",conf:"✅ تم تأكيد الدفع",cancel:"حذف",adm:"لوحة الإدارة",cbtn:"تأكيد الدفع",ubtn:"إلغاء التأكيد",rev:"إيرادات مؤكدة",conf2:"مؤكدة",eg:"حصلت مشكلة، حاول تاني",pmn:"الدفع",or:"أو",gcont:"المتابعة بحساب جوجل",gno:"تسجيل جوجل غير مفعّل بعد: محتاج Client ID من Google Cloud ورابط موقعك الحقيقي",oh:"تفاصيل طلبك",ohint:"اتنسخ الطلب تلقائيًا. افتح واتساب والصقه في المحادثة وابعته.",ocopy:"نسخ الطلب",oopen:"فتح واتساب وإرسال الطلب",copied:"تم النسخ ✅",wm:"أهلاً، أنا",wo:"عايز أطلب:",wt:"الإجمالي",wp:"طريقة الدفع",gname:"اسمك (اختياري)",guest:"عميل زائر",gnote:"💡 يمكنك إنشاء حساب الآن لمتابعة حالة طلبك وحفظ سجل مشترياتك بسهولة.",gcta:"إنشاء حساب الآن ←"},
+en:{tag:"Your PlayStation & PC Games World",sub:"Latest games at great prices, fast delivery and a warranty on every game",c1:"🚚 Fast delivery",c2:"✅ Genuine games",c3:"💬 WhatsApp support",search:"Search by name or shorthand (GTA, FIFA...)",all:"All",best:"🔥 PC Best Sellers",add:"Add to cart",egp:"EGP",yc:"Your cart",pay:"Payment method",visa:"Visa",voda:"Vodafone Cash",insta:"InstaPay",total:"Total",co:"Checkout via WhatsApp",empty:"Your cart is empty",none:"No results 🔍",login:"Log in",signup:"Sign up",logout:"Log out",name:"Name",email:"Email",pass:"Password",hi:"Hi",added:"Added to cart ✅",e1:"Please fill in all fields",e2:"Password must be at least 6 characters",e3:"Account exists, please log in",e4:"Wrong email or password",e5:"Please log in first to checkout",hot:"🔥 Best seller",lang:"العربية",back:"Back to store",mem:"Member since",ords:"Orders",spent:"Total spent",myo:"My orders & purchases",noo:"You have no orders yet",sent:"Sent via WhatsApp",wid:"Order ID",pend:"Awaiting confirmation",pendhint:"Once you pay and we confirm the payment, the order will move to your previous orders.",done:"My previous orders (confirmed)",refresh:"🔄 Refresh status",conf:"✅ Payment confirmed",cancel:"Remove",adm:"Admin panel",cbtn:"Confirm payment",ubtn:"Undo confirmation",rev:"Confirmed revenue",conf2:"Confirmed",eg:"Something went wrong, try again",pmn:"Payment",or:"or",gcont:"Continue with Google",gno:"Google sign-in is not enabled yet: it needs a Google Cloud Client ID and your live site URL",oh:"Your order",ohint:"Order copied automatically. Open WhatsApp, paste it in the chat and send.",ocopy:"Copy order",oopen:"Open WhatsApp & send order",copied:"Copied ✅",wm:"Hi, I’m",wo:"I’d like to order:",wt:"Total",wp:"Payment",gname:"Your name (optional)",guest:"Guest customer",gnote:"💡 Create an account now to track your order status and easily save your purchase history.",gcta:"Create an account →"}};
 var lang="ar",plat="best",cart={},user=null,am="login";
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function t(k){return T[lang][k]}
@@ -223,24 +231,41 @@ var h=L.map(function(x){return card(G[x[1]],x[1])}).join("");
 document.getElementById("grid").innerHTML=h||'<div class="empty">'+t("none")+'</div>'}
 function add(i){cart[i]=(cart[i]||0)+1;upd();toast(t("added"));var c=document.getElementById("cnt").parentNode;c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
 function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];upd()}
-function tog(){document.getElementById("drawer").classList.toggle("open");document.getElementById("ov").classList.toggle("on",document.getElementById("drawer").classList.contains("open"))}
+function tog(){renderGuestBox();document.getElementById("drawer").classList.toggle("open");document.getElementById("ov").classList.toggle("on",document.getElementById("drawer").classList.contains("open"))}
 function closeAll(){try{if(location.hash=="#login")history.replaceState(null,"",location.pathname+location.search)}catch(e){}document.getElementById("drawer").classList.remove("open");document.getElementById("modal").classList.remove("on");document.getElementById("om").classList.remove("on");document.getElementById("ap").classList.remove("on");document.getElementById("adp").classList.remove("on");document.getElementById("ov").classList.remove("on")}
+function renderGuestBox(){var gb=document.getElementById("guestBox");if(!gb)return;if(user){gb.innerHTML="";return}
+var oldVal=(document.getElementById("gname")||{}).value||"";
+gb.innerHTML='<input id="gname" class="g-input" placeholder="'+esc(t("gname"))+'" value="'+esc(oldVal)+'">'
++'<div class="g-note"><div>'+t("gnote")+'</div><button type="button" class="link" style="margin-top:4px;font-size:13px" onclick="openModal(\'signup\')">'+t("gcta")+'</button></div>'}
 function upd(){var tot=0,n=0,h="";
 Object.keys(cart).forEach(function(i){var g=G[i],q=cart[i];tot+=g[2]*q;n+=q;h+='<div class="row"><span style="direction:ltr;unicode-bidi:plaintext">'+esc(g[0])+' <small>('+g[1]+')</small><br><b>'+g[2]+' '+t("egp")+'</b></span><span class="q"><button onclick="chg('+i+',-1)">−</button><b>'+q+'</b><button onclick="chg('+i+',1)">+</button></span></div>'});
 document.getElementById("cnt").textContent=n;
 document.getElementById("items").innerHTML=h||'<div class="empty">'+t("empty")+'</div>';
-document.getElementById("tot").textContent=tot+" "+t("egp")}
+document.getElementById("tot").textContent=tot+" "+t("egp");
+renderGuestBox()}
 function pm(){return document.querySelector('input[name="pm"]:checked').value}
 function checkout(){if(!Object.keys(cart).length){toast(t("empty"));return}
-if(!user){openModal("login");toast(t("e5"));return}
-var tot=0,id="YY"+Math.random().toString(36).slice(2,8).toUpperCase(),its=[],m=t("wm")+" "+user.name+"\n"+t("wid")+": "+id+"\n"+t("wo")+"\n";
+var gInp=document.getElementById("gname");
+var cname=user?user.name:((gInp&&gInp.value.trim())?gInp.value.trim():t("guest"));
+var cuid=user?user.uid:"guest";
+var tot=0,id="YY"+Math.random().toString(36).slice(2,8).toUpperCase(),its=[],m=t("wm")+" "+cname+"\n"+t("wid")+": "+id+"\n"+t("wo")+"\n";
 Object.keys(cart).forEach(function(i){var g=G[i];tot+=g[2]*cart[i];its.push({n:g[0],p:g[1],q:cart[i],pr:g[2]});m+="- "+g[0]+" ("+g[1]+") x"+cart[i]+" = "+g[2]*cart[i]+" "+t("egp")+"\n"});
 m+=t("wt")+": "+tot+" "+t("egp")+"\n"+t("wp")+": "+pm();
-var o={id:id,d:Date.now(),tot:tot,pm:pm(),it:its,st:"pending"},O=orders();if(useFB){db.collection("orders").add({uid:user.uid,name:user.name,items:its,total:tot,pay:o.pm,status:"pending",ref:id,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){toast(t("eg"))})}else{O.unshift(o);saveOrders(O)}
-if(API){try{fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({id:id,name:user.name,items:its.map(function(x){return x.n+" ("+x.p+") x"+x.q}).join(" | "),total:tot,pay:o.pm})})}catch(e){}}
+var o={id:id,d:Date.now(),tot:tot,pm:pm(),it:its,st:"pending"};
+if(useFB){
+  db.collection("orders").add({uid:cuid,name:cname,items:its,total:tot,pay:o.pm,status:"pending",ref:id,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){})
+}else if(user){
+  var O=orders();O.unshift(o);saveOrders(O)
+}
+if(API){try{fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({id:id,name:cname,items:its.map(function(x){return x.n+" ("+x.p+") x"+x.q}).join(" | "),total:tot,pay:o.pm})})}catch(e){}}
 var url="https://wa.me/"+WA+"?text="+encodeURIComponent(m);var w=null;try{w=window.open(url,"_blank")}catch(e){}if(!w){document.getElementById("ot").value=m;document.getElementById("wl").href=url;document.getElementById("drawer").classList.remove("open");document.getElementById("om").classList.add("on");document.getElementById("ov").classList.add("on");copyOrder()}cart={};upd()}
 function copyOrder(){var e=document.getElementById("ot");e.focus();e.select();try{navigator.clipboard.writeText(e.value)}catch(x){}try{document.execCommand("copy")}catch(x){}toast(t("copied"))}
-function acctUI(){document.getElementById("acct").textContent=user?"👤 "+user.name.split(" ")[0]:"👤 "+t("login")}
+function acctUI(){
+  document.getElementById("acct").textContent=user?"👤 "+user.name.split(" ")[0]:"👤 "+t("login");
+  var ab=document.getElementById("admBtn");
+  if(ab){if(isAdmin()){ab.style.display="inline-block";ab.textContent="🛠 "+t("adm")}else{ab.style.display="none"}}
+  renderGuestBox();
+}
 function acctClick(){if(user)openAcct();else openModal("login")}
 function logout(){if(useFB)auth.signOut();user=null;ls("yy_user","");acctUI();closeAll();toast(t("logout")+" ✓")}
 function orders(){if(useFB)return ORD;try{return JSON.parse(ls("yy_orders_"+user.email)||"[]")}catch(e){return[]}}
@@ -283,24 +308,24 @@ if(am=="signup"){if(pw.length<6){er.textContent=t("e2");return}if(U[em]){er.text
 else{if(!U[em]||U[em].h!=h){er.textContent=t("e4");return}user={name:U[em].name,email:em,since:U[em].d}}
 ls("yy_user",JSON.stringify(user));acctUI();closeAll();toast(t("hi")+" "+user.name+" 👋")}
 var FBC={apiKey:"AIzaSyBJfpMBqBcuyJyC6Z363ArvYMG6xAJnPog",authDomain:"yoyo-store-daaa0.firebaseapp.com",projectId:"yoyo-store-daaa0",storageBucket:"yoyo-store-daaa0.firebasestorage.app",messagingSenderId:"161260200064",appId:"1:161260200064:web:da4314d6659a9b5c3a0665",measurementId:"G-L4L9RZ8T2Z"};
-var ADMIN="";
 var useFB=false,auth=null,db=null,ORD=[],ordUnsub=null,ADM=[],admUnsub=null,admF="all";
 try{if(window.firebase){firebase.initializeApp(FBC);auth=firebase.auth();db=firebase.firestore();useFB=true}}catch(e){useFB=false}
-function isAdmin(){return !!(useFB&&user&&ADMIN&&user.email&&user.email.toLowerCase()==ADMIN.toLowerCase())}
-function mapO(d){var x=d.data();return{id:x.ref||d.id,docId:d.id,d:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():Date.now(),tot:Number(x.total)||0,pm:x.pay||"",it:x.items||[],st:x.status,name:x.name||""}}
+function isAdmin(){return !!(useFB&&user&&ADMIN&&user.email&&user.email.trim().toLowerCase()==ADMIN.trim().toLowerCase())}
+function mapO(d){var x=d.data();return{id:x.ref||d.id,docId:d.id,d:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():Date.now(),tot:Number(x.total)||0,pm:x.pay||"",it:x.items||[],st:x.status,name:x.name||"",uid:x.uid||""}}
 function fbUser(u){user={name:u.displayName||(u.email||"").split("@")[0],email:u.email,uid:u.uid,since:Date.parse(u.metadata.creationTime)||Date.now(),g:u.providerData.some(function(p){return p.providerId=="google.com"})};acctUI()}
 function fbAuth(nm,em,pw,er){var pr=am=="signup"?auth.createUserWithEmailAndPassword(em,pw).then(function(c){return c.user.updateProfile({displayName:nm})}).then(function(){return auth.currentUser.reload()}).then(function(){fbUser(auth.currentUser)}):auth.signInWithEmailAndPassword(em,pw);
 pr.catch(function(e){var c=e.code||"";er.textContent=c=="auth/email-already-in-use"?t("e3"):c=="auth/weak-password"?t("e2"):(c=="auth/invalid-credential"||c=="auth/wrong-password"||c=="auth/user-not-found"||c=="auth/invalid-email")?t("e4"):t("eg")})}
 function il(x){return '<div style="font-size:14px;direction:ltr;unicode-bidi:plaintext;margin-top:4px">'+esc(x.n)+' ('+esc(x.p)+') \u00d7'+x.q+' \u2014 '+x.pr*x.q+' '+t("egp")+'</div>'}
-function openAdm(){if(!isAdmin())return;document.getElementById("ap").classList.remove("on");document.getElementById("adp").classList.add("on");
+function openAdm(){if(!isAdmin())return;closeAll();document.getElementById("adp").classList.add("on");
 if(!admUnsub)admUnsub=db.collection("orders").orderBy("createdAt","desc").limit(300).onSnapshot(function(sn){ADM=sn.docs.map(mapO);renderAdm()},function(){document.getElementById("adc").innerHTML='<div class="empty">'+t("eg")+'</div>'});renderAdm()}
 function setAF(f){admF=f;renderAdm()}
-function setSt(id,st){db.collection("orders").doc(id).update({status:st}).catch(function(){toast(t("eg"))})}
-function renderAdm(){var c=0,p=0,rev=0;ADM.forEach(function(o){if(o.st=="confirmed"){c++;rev+=o.tot}else p++});
+function setSt(id,st){if(!isAdmin())return;db.collection("orders").doc(id).update({status:st}).then(function(){toast("✓")}).catch(function(){toast(t("eg"))})}
+function delAdmO(id){if(!isAdmin())return;db.collection("orders").doc(id).delete().then(function(){toast("✓")}).catch(function(){toast(t("eg"))})}
+function renderAdm(){if(!isAdmin())return;var c=0,p=0,rev=0;ADM.forEach(function(o){if(o.st=="confirmed"){c++;rev+=o.tot}else p++});
 var L=ADM.filter(function(o){return admF=="all"||(admF=="confirmed"?o.st=="confirmed":o.st!="confirmed")});
 var h='<div style="display:flex;gap:10px;margin-bottom:14px"><div class="st"><b>'+p+'</b><span>'+t("pend")+'</span></div><div class="st"><b>'+c+'</b><span>'+t("conf2")+'</span></div><div class="st"><b>'+rev+' '+t("egp")+'</b><span>'+t("rev")+'</span></div></div>';
 h+='<div class="tabs" style="margin-bottom:6px">'+[["all",t("all")],["pending",t("pend")],["confirmed",t("conf2")]].map(function(x){return '<button class="tab'+(x[0]==admF?' on':'')+'" onclick="setAF(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")+'</div>';
-h+=L.length?L.map(function(o){var cf=o.st=="confirmed";return '<div class="oc"><div style="display:flex;justify-content:space-between"><b dir="ltr">#'+esc(o.id)+'</b><span style="color:var(--mut);font-size:13px">'+fd(o.d)+'</span></div><div style="margin-top:6px"><b>'+esc(o.name||"-")+'</b></div>'+o.it.map(il).join("")+'<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:14px"><span>'+t("pmn")+': '+esc(o.pm)+'</span><b style="color:var(--acc)">'+o.tot+' '+t("egp")+'</b></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font-size:13px">'+(cf?t("conf"):'\u23f3 '+t("pend"))+'</span><button class="hb'+(cf?'':' p')+'" onclick="setSt(\''+o.docId+'\',\''+(cf?'pending':'confirmed')+'\')">'+(cf?t("ubtn"):t("cbtn"))+'</button></div></div>'}).join(""):'<div class="empty">'+t("noo")+'</div>';
+h+=L.length?L.map(function(o){var cf=o.st=="confirmed";return '<div class="oc"><div style="display:flex;justify-content:space-between"><b dir="ltr">#'+esc(o.id)+'</b><span style="color:var(--mut);font-size:13px">'+fd(o.d)+'</span></div><div style="margin-top:6px"><b>'+esc(o.name||"-")+'</b>'+(o.uid=="guest"?' <span class="chip" style="font-size:11px;padding:2px 8px">زائر</span>':'')+'</div>'+o.it.map(il).join("")+'<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:14px"><span>'+t("pmn")+': '+esc(o.pm)+'</span><b style="color:var(--acc)">'+o.tot+' '+t("egp")+'</b></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px"><span style="font-size:13px">'+(cf?t("conf"):'\u23f3 '+t("pend"))+'</span><div style="display:flex;gap:8px;align-items:center"><button class="link" style="color:#e5484d;font-size:13px" onclick="delAdmO(\''+o.docId+'\')">'+t("cancel")+'</button><button class="hb'+(cf?'':' p')+'" onclick="setSt(\''+o.docId+'\',\''+(cf?'pending':'confirmed')+'\')">'+(cf?t("ubtn"):t("cbtn"))+'</button></div></div></div>'}).join(""):'<div class="empty">'+t("noo")+'</div>';
 document.getElementById("adc").innerHTML=h}
 if(useFB)auth.onAuthStateChanged(function(u){if(ordUnsub){ordUnsub();ordUnsub=null}if(admUnsub){admUnsub();admUnsub=null}ORD=[];ADM=[];
 if(!u){user=null;acctUI();return}
