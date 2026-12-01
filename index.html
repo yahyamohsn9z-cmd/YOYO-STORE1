@@ -47,9 +47,9 @@ header{flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.10)}
 .card.out{opacity:.78}
-.cover{filter:saturate(.82);aspect-ratio:4/3;min-height:150px;width:100%;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:900;font-size:17px;line-height:1.2;position:relative;text-shadow:0 2px 8px rgba(0,0,0,.6);direction:ltr;text-align:left;overflow:hidden}
-.cover:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.24),transparent 45%),linear-gradient(to top,rgba(0,0,0,.68),transparent 60%)}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;display:block}.cover:before{z-index:1}.cover span.t{position:relative;z-index:2}.badge,.hot,.sold-ov{z-index:2}
+.cover{filter:saturate(.85);aspect-ratio:4/3;width:100%;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:900;font-size:17px;line-height:1.2;position:relative;text-shadow:0 2px 8px rgba(0,0,0,.6);direction:ltr;text-align:left;overflow:hidden}
+.cover:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.22),transparent 45%),linear-gradient(to top,rgba(0,0,0,.68),transparent 60%);pointer-events:none}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}.cover:before{z-index:1}.cover span.t{position:relative;z-index:2;pointer-events:none}.badge,.hot,.sold-ov{z-index:2;pointer-events:none}
 .badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);border-radius:8px;padding:2px 9px;font-size:12px;font-weight:700}
 .hot{position:absolute;top:10px;right:10px;background:var(--hot);border-radius:8px;padding:2px 9px;font-size:11px;font-weight:700}
 .sold-ov{position:absolute;inset:0;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;direction:rtl}
@@ -87,15 +87,19 @@ header{flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5
 .af-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .file-pick{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:10px;border:1.5px dashed var(--pri);background:var(--bg);color:var(--pri);font-weight:700;font-size:14px;cursor:pointer}
 .file-pick input[type="file"]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:100px}
-.crop-wrap{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.crop-stage{width:220px;aspect-ratio:4/3;border-radius:14px;border:2px solid var(--pri);background:var(--bg);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut);touch-action:none;cursor:grab}
-.crop-stage:active{cursor:grabbing}
-.crop-stage canvas{width:100%;height:100%;display:block}
-.crop-ctrls{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;display:none;flex-direction:column;gap:6px}
-.crop-ctrls.on{display:flex}
-.crop-line{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
-.crop-line span{min-width:68px;font-weight:700}
-.crop-line input[type="range"]{flex:1;accent-color:var(--pri)}
+
+/* Interactive Card Preview & Finger Pinch/Drag Editor */
+.live-ed{margin-top:12px;display:none;flex-direction:column;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.live-ed.on{display:flex}
+.ed-hint{font-size:12px;color:var(--pri);font-weight:700;text-align:center}
+.prev-card{width:min(230px,78vw);box-shadow:0 10px 26px rgba(0,0,0,.18);border:2px solid var(--pri)}
+.prev-card .cover{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.prev-card .cover:active{cursor:grabbing}
+.prev-card canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.zoom-bar{width:100%;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.zoom-bar input[type="range"]{flex:1;accent-color:var(--pri)}
+.ed-acts{width:100%;display:flex;justify-content:space-between;align-items:center}
+
 #om{position:fixed;z-index:12;top:50%;left:50%;transform:translate(-50%,-50%);width:min(380px,92%);background:var(--card);border-radius:20px;padding:20px;display:none;border:1px solid var(--bd)}
 #modal.on,#om.on{display:block}
 #om textarea{width:100%;height:170px;margin:10px 0;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:400 13px 'Cairo',sans-serif;resize:none}
@@ -224,7 +228,7 @@ en:{tag:"Your PlayStation & PC Games World",sub:"Latest games at great prices, f
 var lang="ar",plat="best",cart={},user=null,am="login";
 var siteCfg={color:"green",note:"",annOn:false,annTxt:""};
 var promos=[],appliedPromo=null,cloudGames=false,pickedImgData="",editOrigGrad="#4f66d8,#2a9d8f";
-var rawImgObj=null,cropZoom=1,cropX=0,cropY=0,dragOn=false,dragSX=0,dragSY=0;
+var rawImgObj=null,imgScale=1,imgOffX=0,imgOffY=0,isDragging=false,dragLastX=0,dragLastY=0,pinchDist0=0,pinchScale0=1;
 
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function t(k){return T[lang][k]}
@@ -444,70 +448,115 @@ function setAF(f){admF=f;renderAdm()}
 function setSt(id,st){if(!isAdmin())return;db.collection("orders").doc(id).update({status:st}).then(function(){toast("✓")}).catch(function(e){alert(e.message)})}
 function delAdmO(id){if(!isAdmin())return;db.collection("orders").doc(id).delete().then(function(){toast("✓")}).catch(function(e){alert(e.message)})}
 
-// Interactive 4:3 Card Crop/Position/Zoom Renderer
-function renderCropCanvas(){
-  var stage=document.getElementById("cropStage");
-  var ctrls=document.getElementById("cropCtrls");
-  if(!stage)return;
-  if(!rawImgObj){
-    stage.innerHTML='<span>لم يتم اختيار صورة</span>';
-    if(ctrls)ctrls.classList.remove("on");
-    return;
-  }
-  if(ctrls)ctrls.classList.add("on");
-  var cv=stage.querySelector("canvas");
-  if(!cv){
-    stage.innerHTML='<canvas width="440" height="330"></canvas>';
-    cv=stage.querySelector("canvas");
-    bindCropDrag(stage);
-  }
+// Live Card Preview + Finger Pinch-to-Zoom & Drag Editor
+function syncPrevCardMeta(){
+  var nm=(document.getElementById("afName")||{}).value||"Game Title";
+  var pl=(document.getElementById("afPlat")||{}).value||"PS5";
+  var pr=(document.getElementById("afPrice")||{}).value||"0";
+  var best=!!(document.getElementById("afBest")||{}).checked;
+  var pT=document.getElementById("pvTitle");
+  var pB=document.getElementById("pvBadge");
+  var pH=document.getElementById("pvHot");
+  var pP=document.getElementById("pvPrice");
+  if(pT)pT.textContent=nm.trim()||"Game Title";
+  if(pB)pB.textContent=pl;
+  if(pH)pH.style.display=best?"inline-block":"none";
+  if(pP)pP.textContent=(pr||"0")+" "+t("egp");
+}
+
+function drawCardEditor(){
+  var box=document.getElementById("liveEd");
+  var cv=document.getElementById("edCv");
+  if(!box||!cv)return;
+  if(!rawImgObj){box.classList.remove("on");return}
+  box.classList.add("on");
+  syncPrevCardMeta();
+  var W=480,H=360;
   var ctx=cv.getContext("2d");
-  var W=440,H=330;
-  ctx.clearRect(0,0,W,H);
-  var baseScale=Math.max(W/rawImgObj.width,H/rawImgObj.height);
-  var s=baseScale*cropZoom;
+  // Fill subtle dark/gradient backdrop in case user zooms out smaller than card
+  var cols=(editOrigGrad||"#4f66d8,#2a9d8f").split(",");
+  var grd=ctx.createLinearGradient(0,0,W,H);
+  grd.addColorStop(0,cols[0]||"#4f66d8");
+  grd.addColorStop(1,cols[1]||"#2a9d8f");
+  ctx.fillStyle=grd;
+  ctx.fillRect(0,0,W,H);
+
+  var coverScale=Math.max(W/rawImgObj.width,H/rawImgObj.height);
+  var s=coverScale*imgScale;
   var dw=rawImgObj.width*s;
   var dh=rawImgObj.height*s;
-  var maxOffX=Math.max(0,(dw-W)/2);
-  var maxOffY=Math.max(0,(dh-H)/2);
-  var dx=(W-dw)/2 + (cropX/100)*maxOffX;
-  var dy=(H-dh)/2 + (cropY/100)*maxOffY;
+  var dx=(W-dw)/2 + imgOffX;
+  var dy=(H-dh)/2 + imgOffY;
   ctx.drawImage(rawImgObj,dx,dy,dw,dh);
   pickedImgData=cv.toDataURL("image/jpeg",0.80);
 }
 
-function updateCropSliders(){
-  var z=document.getElementById("crZoom"),x=document.getElementById("crX"),y=document.getElementById("crY");
-  if(z)cropZoom=Number(z.value)||1;
-  if(x)cropX=Number(x.value)||0;
-  if(y)cropY=Number(y.value)||0;
-  renderCropCanvas();
+function onZoomSlider(v){
+  imgScale=Number(v)||1;
+  drawCardEditor();
 }
 
-function resetCrop(){
-  cropZoom=1;cropX=0;cropY=0;
-  var z=document.getElementById("crZoom"),x=document.getElementById("crX"),y=document.getElementById("crY");
-  if(z)z.value=1;if(x)x.value=0;if(y)y.value=0;
-  renderCropCanvas();
+function resetImgTransform(){
+  imgScale=1;imgOffX=0;imgOffY=0;
+  var sl=document.getElementById("edZoom");
+  if(sl)sl.value=1;
+  drawCardEditor();
 }
 
-function bindCropDrag(el){
-  function pt(e){return e.touches?e.touches[0]:e}
-  el.onmousedown=el.ontouchstart=function(e){
+function attachCardGestures(){
+  var area=document.getElementById("pvCover");
+  if(!area)return;
+  function dist(t1,t2){return Math.hypot(t2.clientX-t1.clientX,t2.clientY-t1.clientY)}
+
+  area.ontouchstart=function(e){
     if(!rawImgObj)return;
-    dragOn=true;var p=pt(e);dragSX=p.clientX;dragSY=p.clientY;
+    if(e.touches.length===1){
+      isDragging=true;
+      dragLastX=e.touches[0].clientX;
+      dragLastY=e.touches[0].clientY;
+    }else if(e.touches.length===2){
+      isDragging=false;
+      pinchDist0=dist(e.touches[0],e.touches[1]);
+      pinchScale0=imgScale;
+    }
   };
-  window.onmousemove=window.ontouchmove=function(e){
-    if(!dragOn||!rawImgObj)return;
-    var p=pt(e);
-    cropX=Math.max(-100,Math.min(100,cropX+(p.clientX-dragSX)*0.9));
-    cropY=Math.max(-100,Math.min(100,cropY+(p.clientY-dragSY)*0.9));
-    dragSX=p.clientX;dragSY=p.clientY;
-    var x=document.getElementById("crX"),y=document.getElementById("crY");
-    if(x)x.value=Math.round(cropX);if(y)y.value=Math.round(cropY);
-    renderCropCanvas();
+  area.ontouchmove=function(e){
+    if(!rawImgObj)return;
+    e.preventDefault();
+    var ratio=480/(area.clientWidth||220);
+    if(e.touches.length===1&&isDragging){
+      imgOffX+=(e.touches[0].clientX-dragLastX)*ratio;
+      imgOffY+=(e.touches[0].clientY-dragLastY)*ratio;
+      dragLastX=e.touches[0].clientX;
+      dragLastY=e.touches[0].clientY;
+      drawCardEditor();
+    }else if(e.touches.length===2&&pinchDist0>0){
+      var d=dist(e.touches[0],e.touches[1]);
+      imgScale=Math.max(0.5,Math.min(3.2,pinchScale0*(d/pinchDist0)));
+      var sl=document.getElementById("edZoom");
+      if(sl)sl.value=imgScale.toFixed(2);
+      drawCardEditor();
+    }
   };
-  window.onmouseup=window.ontouchend=function(){dragOn=false};
+  area.ontouchend=function(e){
+    if(e.touches.length===0){isDragging=false;pinchDist0=0}
+    else if(e.touches.length===1){isDragging=true;dragLastX=e.touches[0].clientX;dragLastY=e.touches[0].clientY;pinchDist0=0}
+  };
+
+  // Mouse support for desktop
+  area.onmousedown=function(e){
+    if(!rawImgObj)return;
+    isDragging=true;dragLastX=e.clientX;dragLastY=e.clientY;
+  };
+  window.onmousemove=function(e){
+    if(!isDragging||!rawImgObj)return;
+    var ratio=480/(area.clientWidth||220);
+    imgOffX+=(e.clientX-dragLastX)*ratio;
+    imgOffY+=(e.clientY-dragLastY)*ratio;
+    dragLastX=e.clientX;dragLastY=e.clientY;
+    drawCardEditor();
+  };
+  window.onmouseup=function(){isDragging=false};
 }
 
 function loadImgIntoEditor(src){
@@ -515,10 +564,11 @@ function loadImgIntoEditor(src){
   img.crossOrigin="anonymous";
   img.onload=function(){
     rawImgObj=img;
-    cropZoom=1;cropX=0;cropY=0;
-    var z=document.getElementById("crZoom"),x=document.getElementById("crX"),y=document.getElementById("crY");
-    if(z)z.value=1;if(x)x.value=0;if(y)y.value=0;
-    renderCropCanvas();
+    imgScale=1;imgOffX=0;imgOffY=0;
+    var sl=document.getElementById("edZoom");
+    if(sl)sl.value=1;
+    drawCardEditor();
+    attachCardGestures();
   };
   img.src=src;
 }
@@ -526,22 +576,21 @@ function loadImgIntoEditor(src){
 function handlePhoneImg(inp){
   var file=inp.files&&inp.files[0];
   if(!file)return;
-  var stage=document.getElementById("cropStage");
-  if(stage)stage.innerHTML='<span>⏳ جاري تحميل الصورة...</span>';
   var reader=new FileReader();
   reader.onerror=function(){alert("تعذر قراءة الصورة من الهاتف")};
   reader.onload=function(e){
     loadImgIntoEditor(e.target.result);
-    toast("✅ حرّك أو كبّر الصورة لتظبيطها");
+    toast("✅ حرّك وكبّر الصورة بصباعك جوه الكارت");
   };
   reader.readAsDataURL(file);
 }
 
 function clearPickedImg(){
-  pickedImgData="";rawImgObj=null;cropZoom=1;cropX=0;cropY=0;
+  pickedImgData="";rawImgObj=null;imgScale=1;imgOffX=0;imgOffY=0;
   var f=document.getElementById("afFile");
   if(f)f.value="";
-  renderCropCanvas();
+  var box=document.getElementById("liveEd");
+  if(box)box.classList.remove("on");
 }
 
 function fbErrMsg(e){
@@ -576,7 +625,6 @@ function fillGameEdit(idx){
     document.getElementById("afBest").checked=!!g[5];
     document.getElementById("afStock").value=(g[7]===0)?"0":"1";
     if(pickedImgData)loadImgIntoEditor(pickedImgData);
-    else renderCropCanvas();
     document.getElementById("adp").scrollTo({top:0,behavior:"smooth"});
   },20);
 }
@@ -703,22 +751,28 @@ if(admTab=="games"){
     h+='<div class="af-box" style="text-align:center"><div style="font-size:13px;margin-bottom:8px">لتعديل صور وأسعار الألعاب الحالية أو تغيير حالتها، فعّل المزامنة السحابية بضغطة واحدة:</div><button class="hb p" onclick="syncDefaultGames()">☁️ تفعيل تعديل الألعاب الحالية</button></div>';
   }
   h+='<div class="af-box"><b>'+(editDocId?'✏️ تعديل لعبة':'➕ إضافة لعبة جديدة')+'</b>'
-  +'<div class="af-row"><div><label>اسم اللعبة</label><input id="afName" class="af-inp" placeholder="Red Dead Redemption 2"></div>'
-  +'<div><label>المنصة</label><select id="afPlat" class="af-inp"><option value="PS5">PS5</option><option value="PS4">PS4</option><option value="PC">PC</option></select></div></div>'
-  +'<div class="af-row"><div><label>السعر (ج.م)</label><input id="afPrice" type="number" class="af-inp" placeholder="700"></div>'
+  +'<div class="af-row"><div><label>اسم اللعبة</label><input id="afName" class="af-inp" placeholder="Red Dead Redemption 2" oninput="syncPrevCardMeta()"></div>'
+  +'<div><label>المنصة</label><select id="afPlat" class="af-inp" onchange="syncPrevCardMeta()"><option value="PS5">PS5</option><option value="PS4">PS4</option><option value="PC">PC</option></select></div></div>'
+  +'<div class="af-row"><div><label>السعر (ج.م)</label><input id="afPrice" type="number" class="af-inp" placeholder="700" oninput="syncPrevCardMeta()"></div>'
   +'<div><label>السعر قبل الخصم (اختياري)</label><input id="afOld" type="number" class="af-inp" placeholder="1000"></div></div>'
-  +'<label>صورة الغلاف (اختر صورة من الهاتف واضبط مكانها وحجمها)</label>'
+  +'<label>صورة الغلاف (اختر صورة من الاستوديو)</label>'
   +'<div class="file-pick">📷 اضغط لاختيار صورة من الهاتف<input id="afFile" type="file" accept="image/*" onchange="handlePhoneImg(this)"></div>'
-  +'<div class="crop-wrap">'
-  +'<div class="crop-stage" id="cropStage"><span>لم يتم اختيار صورة</span></div>'
-  +'<div class="crop-ctrls" id="cropCtrls">'
-  +'<div class="crop-line"><span>🔍 تكبير</span><input id="crZoom" type="range" min="1" max="2.4" step="0.05" value="1" oninput="updateCropSliders()"></div>'
-  +'<div class="crop-line"><span>↔️ يمين/شمال</span><input id="crX" type="range" min="-100" max="100" step="2" value="0" oninput="updateCropSliders()"></div>'
-  +'<div class="crop-line"><span>↕️ فوق/تحت</span><input id="crY" type="range" min="-100" max="100" step="2" value="0" oninput="updateCropSliders()"></div>'
-  +'<div style="display:flex;justify-content:space-between;margin-top:2px"><button type="button" class="link" style="font-size:12px" onclick="resetCrop()">↺ إعادة ضبط</button><button type="button" class="link" style="font-size:12px;color:#e5484d" onclick="clearPickedImg()">🗑 إزالة الصورة</button></div>'
-  +'</div></div>'
+  +'<div class="live-ed" id="liveEd">'
+  +'<div class="ed-hint">👆 اسحب بصباعك لتحريك الصورة • ضُم أو افتح صباعين للتكبير والتصغير</div>'
+  +'<div class="card prev-card">'
+  +'<div class="cover" id="pvCover" style="background:linear-gradient(160deg,'+esc(editOrigGrad)+')">'
+  +'<canvas id="edCv" width="480" height="360"></canvas>'
+  +'<span class="badge" id="pvBadge">PS5</span>'
+  +'<span class="hot" id="pvHot" style="display:none">'+t("hot")+'</span>'
+  +'<span class="t" id="pvTitle">Game Title</span>'
+  +'</div>'
+  +'<div class="info"><div class="price" id="pvPrice">0 '+t("egp")+'</div><button type="button" class="add" style="pointer-events:none">'+t("add")+'</button></div>'
+  +'</div>'
+  +'<div class="zoom-bar"><span>➖</span><input id="edZoom" type="range" min="0.5" max="3.2" step="0.02" value="1" oninput="onZoomSlider(this.value)"><span>➕</span></div>'
+  +'<div class="ed-acts"><button type="button" class="link" style="font-size:12px" onclick="resetImgTransform()">↺ إعادة ضبط المقاس</button><button type="button" class="link" style="font-size:12px;color:#e5484d" onclick="clearPickedImg()">🗑 إزالة الصورة</button></div>'
+  +'</div>'
   +'<div class="af-row" style="margin-top:8px;align-items:center"><div><label>حالة التوفر</label><select id="afStock" class="af-inp"><option value="1">✅ متاحة للبيع</option><option value="0">🚫 غير متاحة / نفدت الكمية</option></select></div>'
-  +'<div style="padding-top:22px"><label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer"><input type="checkbox" id="afBest"> 🔥 ضمن الأكثر مبيعاً (اختياري)</label></div></div>'
+  +'<div style="padding-top:22px"><label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer"><input type="checkbox" id="afBest" onchange="syncPrevCardMeta()"> 🔥 ضمن الأكثر مبيعاً (اختياري)</label></div></div>'
   +'<div style="display:flex;gap:8px;margin-top:12px"><button class="hb p" style="flex:1" onclick="saveGameAdm()">💾 حفظ اللعبة</button>'+(editDocId?'<button class="hb" onclick="editDocId=null;pickedImgData=\'\';rawImgObj=null;renderAdm()">إلغاء</button>':'')+'</div></div>';
 
   h+='<div style="margin-top:14px"><b>قائمة الألعاب ('+G.length+')</b></div>';
