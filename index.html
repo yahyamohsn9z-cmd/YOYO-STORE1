@@ -85,7 +85,8 @@ header{flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5
 .af-inp{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:400 14px 'Cairo',sans-serif;outline:none}
 .af-inp:focus{border-color:var(--pri)}
 .af-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.file-pick{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border-radius:10px;border:1.5px dashed var(--pri);background:var(--bg);color:var(--pri);font-weight:700;font-size:14px;cursor:pointer}
+.file-pick{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:10px;border:1.5px dashed var(--pri);background:var(--bg);color:var(--pri);font-weight:700;font-size:14px;cursor:pointer}
+.file-pick input[type="file"]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:100px}
 .img-prev{margin-top:8px;height:120px;border-radius:10px;border:1px dashed var(--bd);background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:12px;color:var(--mut);position:relative}
 .img-prev img{width:100%;height:100%;object-fit:cover}
 #om{position:fixed;z-index:12;top:50%;left:50%;transform:translate(-50%,-50%);width:min(380px,92%);background:var(--card);border-radius:20px;padding:20px;display:none;border:1px solid var(--bd)}
@@ -214,12 +215,12 @@ en:{tag:"Your PlayStation & PC Games World",sub:"Latest games at great prices, f
 
 var lang="ar",plat="best",cart={},user=null,am="login";
 var siteCfg={color:"green",note:"",annOn:false,annTxt:""};
-var promos=[],appliedPromo=null,cloudGames=false,pickedImgData="";
+var promos=[],appliedPromo=null,cloudGames=false,pickedImgData="",editOrigGrad="#4f66d8,#2a9d8f";
 
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function t(k){return T[lang][k]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function toast(m){var e=document.getElementById("toast");e.textContent=m;e.classList.add("on");clearTimeout(window._t);window._t=setTimeout(function(){e.classList.remove("on")},1600)}
+function toast(m){var e=document.getElementById("toast");e.textContent=m;e.classList.add("on");clearTimeout(window._t);window._t=setTimeout(function(){e.classList.remove("on")},2000)}
 function toggleLang(){setLang(window.lang=="ar"?"en":"ar")}
 function setLang(l){lang=l;ls("yy_lang",l);var h=document.documentElement;h.lang=l;h.dir=l=="ar"?"rtl":"ltr";
 document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i)});
@@ -429,20 +430,21 @@ if(useFB){
 
 function openAdm(){if(!isAdmin())return;closeAll();document.getElementById("adp").classList.add("on");
 if(!admUnsub)admUnsub=db.collection("orders").orderBy("createdAt","desc").limit(300).onSnapshot(function(sn){ADM=sn.docs.map(mapO);if(admTab=="orders")renderAdm()},function(){document.getElementById("adc").innerHTML='<div class="empty">'+t("eg")+'</div>'});renderAdm()}
-function setAdmTab(tb){admTab=tb;editDocId=null;pickedImgData="";renderAdm()}
+function setAdmTab(tb){admTab=tb;editDocId=null;pickedImgData="";editOrigGrad="#4f66d8,#2a9d8f";renderAdm()}
 function setAF(f){admF=f;renderAdm()}
-function setSt(id,st){if(!isAdmin())return;db.collection("orders").doc(id).update({status:st}).then(function(){toast("✓")}).catch(function(){toast(t("eg"))})}
-function delAdmO(id){if(!isAdmin())return;db.collection("orders").doc(id).delete().then(function(){toast("✓")}).catch(function(){toast(t("eg"))})}
+function setSt(id,st){if(!isAdmin())return;db.collection("orders").doc(id).update({status:st}).then(function(){toast("✓")}).catch(function(e){alert(e.message)})}
+function delAdmO(id){if(!isAdmin())return;db.collection("orders").doc(id).delete().then(function(){toast("✓")}).catch(function(e){alert(e.message)})}
 
-// Compress & convert phone gallery image to fast Base64 JPEG
 function handlePhoneImg(inp){
   var file=inp.files&&inp.files[0];
   if(!file)return;
   var prev=document.getElementById("afPrev");
   if(prev)prev.textContent="⏳ جاري تجهيز الصورة...";
   var reader=new FileReader();
+  reader.onerror=function(){alert("تعذر قراءة الصورة من الهاتف")};
   reader.onload=function(e){
     var img=new Image();
+    img.onerror=function(){alert("صيغة الصورة غير مدعومة")};
     img.onload=function(){
       var maxW=420;
       var scale=img.width>maxW?(maxW/img.width):1;
@@ -452,9 +454,9 @@ function handlePhoneImg(inp){
       cv.width=w;cv.height=h;
       var ctx=cv.getContext("2d");
       ctx.drawImage(img,0,0,w,h);
-      pickedImgData=cv.toDataURL("image/jpeg",0.78);
+      pickedImgData=cv.toDataURL("image/jpeg",0.76);
       if(prev)prev.innerHTML='<img src="'+pickedImgData+'">';
-      toast("✅ تم تجهيز الصورة");
+      toast("✅ تم اختيار الصورة");
     };
     img.src=e.target.result;
   };
@@ -469,20 +471,28 @@ function clearPickedImg(){
   if(prev)prev.textContent="لم يتم اختيار صورة";
 }
 
+function fbErrMsg(e){
+  if(e&&e.code=="permission-denied")return "⚠️ يجب تحديث Firestore Rules في Firebase Console أولاً للسماح للإدمن بالتعديل.";
+  return "خطأ: "+(e&&e.message?e.message:t("eg"));
+}
+
 async function syncDefaultGames(){
   if(!isAdmin())return;
-  toast("...");
-  for(var i=0;i<DEFAULT_G.length;i++){
-    var x=DEFAULT_G[i];
-    await db.collection("games").add({name:x[0],platform:x[1],price:x[2],oldPrice:x[3]||null,grad:x[4],best:x[5]?1:0,img:x[6]||"",inStock:true,order:i+1});
-  }
-  toast("✅ تم تفعيل تعديل كل الألعاب");
+  try{
+    toast("⏳ جاري التفعيل...");
+    for(var i=0;i<DEFAULT_G.length;i++){
+      var x=DEFAULT_G[i];
+      await db.collection("games").add({name:x[0],platform:x[1],price:x[2],oldPrice:x[3]||null,grad:x[4],best:x[5]?1:0,img:x[6]||"",inStock:true,order:i+1});
+    }
+    toast("✅ تم تفعيل تعديل كل الألعاب");
+  }catch(e){alert(fbErrMsg(e))}
 }
 
 function fillGameEdit(idx){
   var g=G[idx];if(!g||!g[8])return;
   editDocId=g[8];
   pickedImgData=g[6]||"";
+  editOrigGrad=g[4]||"#4f66d8,#2a9d8f";
   renderAdm();
   setTimeout(function(){
     document.getElementById("afName").value=g[0];
@@ -508,29 +518,37 @@ async function saveGameAdm(){
   var best=document.getElementById("afBest").checked?1:0;
   var st=document.getElementById("afStock").value=="1";
   if(!nm||!pr){toast(t("e1"));return}
-  if(!cloudGames)await syncDefaultGames();
-  var payload={name:nm,platform:pl,price:pr,oldPrice:oldP,img:pickedImgData||"",best:best,inStock:st,grad:"#4f66d8,#2a9d8f"};
-  if(editDocId){
-    await db.collection("games").doc(editDocId).update(payload);
-    editDocId=null;
-  }else{
-    payload.order=G.length+1;
-    await db.collection("games").add(payload);
-  }
-  pickedImgData="";
-  toast("✅ تم الحفظ");
-  renderAdm();
+  try{
+    toast("⏳ جاري الحفظ...");
+    if(!cloudGames)await syncDefaultGames();
+    var payload={name:nm,platform:pl,price:pr,oldPrice:oldP,img:pickedImgData||"",best:best,inStock:st,grad:editOrigGrad||"#4f66d8,#2a9d8f"};
+    if(editDocId){
+      await db.collection("games").doc(editDocId).update(payload);
+      editDocId=null;
+    }else{
+      payload.order=G.length+1;
+      await db.collection("games").add(payload);
+    }
+    pickedImgData="";
+    editOrigGrad="#4f66d8,#2a9d8f";
+    toast("✅ تم الحفظ بنجاح");
+    renderAdm();
+  }catch(e){alert(fbErrMsg(e))}
 }
 
 async function toggleGameStock(docId,cur){
   if(!isAdmin()||!docId)return;
-  await db.collection("games").doc(docId).update({inStock:!cur});
-  toast(!cur?"✅ اللعبة متاحة الآن":"🚫 تم تحويلها إلى نفدت الكمية");
+  try{
+    await db.collection("games").doc(docId).update({inStock:!cur});
+    toast(!cur?"✅ اللعبة متاحة الآن":"🚫 تم تحويلها إلى نفدت الكمية");
+  }catch(e){alert(fbErrMsg(e))}
 }
 async function delGameAdm(docId){
   if(!isAdmin()||!docId)return;
-  await db.collection("games").doc(docId).delete();
-  toast("✓");
+  try{
+    await db.collection("games").doc(docId).delete();
+    toast("✓");
+  }catch(e){alert(fbErrMsg(e))}
 }
 
 function onLampSel(){
@@ -542,14 +560,16 @@ function onLampSel(){
 }
 async function saveSiteCfg(){
   if(!isAdmin())return;
-  var data={
-    color:document.getElementById("afLamp").value,
-    note:document.getElementById("afLampNote").value.trim(),
-    annOn:document.getElementById("afAnnOn").checked,
-    annTxt:document.getElementById("afAnnTxt").value.trim()
-  };
-  await db.collection("settings").doc("store").set(data,{merge:true});
-  toast("✅ تم تحديث حالة الموقع فوراً");
+  try{
+    var data={
+      color:document.getElementById("afLamp").value,
+      note:document.getElementById("afLampNote").value.trim(),
+      annOn:document.getElementById("afAnnOn").checked,
+      annTxt:document.getElementById("afAnnTxt").value.trim()
+    };
+    await db.collection("settings").doc("store").set(data,{merge:true});
+    toast("✅ تم تحديث حالة الموقع فوراً");
+  }catch(e){alert(fbErrMsg(e))}
 }
 
 async function addPromoAdm(){
@@ -557,14 +577,18 @@ async function addPromoAdm(){
   var code=document.getElementById("afPCode").value.trim().toUpperCase();
   var pct=Number(document.getElementById("afPPct").value);
   if(!code||!pct){toast(t("e1"));return}
-  await db.collection("promos").doc(code).set({code:code,pct:pct});
-  toast("✅ تم إضافة الكود");
-  renderAdm();
+  try{
+    await db.collection("promos").doc(code).set({code:code,pct:pct});
+    toast("✅ تم إضافة الكود");
+    renderAdm();
+  }catch(e){alert(fbErrMsg(e))}
 }
 async function delPromoAdm(id){
   if(!isAdmin())return;
-  await db.collection("promos").doc(id).delete();
-  toast("✓");
+  try{
+    await db.collection("promos").doc(id).delete();
+    toast("✓");
+  }catch(e){alert(fbErrMsg(e))}
 }
 
 function renderAdm(){if(!isAdmin())return;
@@ -599,9 +623,8 @@ if(admTab=="games"){
   +'<div><label>المنصة</label><select id="afPlat" class="af-inp"><option value="PS5">PS5</option><option value="PS4">PS4</option><option value="PC">PC</option></select></div></div>'
   +'<div class="af-row"><div><label>السعر (ج.م)</label><input id="afPrice" type="number" class="af-inp" placeholder="700"></div>'
   +'<div><label>السعر قبل الخصم (اختياري)</label><input id="afOld" type="number" class="af-inp" placeholder="1000"></div></div>'
-  +'<label>صورة الغلاف (اختر صورة من الهاتف مباشرة)</label>'
-  +'<label class="file-pick" for="afFile">📷 اضغط لاختيار صورة من الاستوديو</label>'
-  +'<input id="afFile" type="file" accept="image/*" style="display:none" onchange="handlePhoneImg(this)">'
+  +'<label>صورة الغلاف (اختر صورة من الاستوديو مباشرة)</label>'
+  +'<div class="file-pick">📷 اضغط لاختيار صورة من الهاتف<input id="afFile" type="file" accept="image/*" onchange="handlePhoneImg(this)"></div>'
   +'<div class="img-prev" id="afPrev">لم يتم اختيار صورة</div>'
   +'<div style="text-align:left;margin-top:4px"><button type="button" class="link" style="font-size:12px;color:#e5484d" onclick="clearPickedImg()">إزالة الصورة</button></div>'
   +'<div class="af-row" style="margin-top:6px;align-items:center"><div><label>حالة التوفر</label><select id="afStock" class="af-inp"><option value="1">✅ متاحة للبيع</option><option value="0">🚫 غير متاحة / نفدت الكمية</option></select></div>'
