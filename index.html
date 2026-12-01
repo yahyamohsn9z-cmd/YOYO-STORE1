@@ -1,1042 +1,623 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YOYO STORE | متجر الألعاب الرقمية</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0b0e14;
-      --card: #131822;
-      --card-hover: #19202e;
-      --border: #232c3d;
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --accent: #22d3ee;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --green: #10b981;
-      --yellow: #f59e0b;
-      --red: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 60px; }
-
-    /* Top Announcement Bar */
-    .promo-banner {
-      background: linear-gradient(90deg, #4f46e5, #0891b2);
-      color: #fff;
-      text-align: center;
-      padding: 8px 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      display: none;
-    }
-    .promo-banner.active { display: block; }
-
-    /* Header & Status Lamp */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 14, 20, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
-    }
-    .nav-wrap {
-      max-width: 1240px; margin: 0 auto;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .brand-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .logo {
-      font-size: 1.45rem; font-weight: 900; letter-spacing: 0.5px;
-      background: linear-gradient(135deg, #fff, var(--accent));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-
-    /* Glowing Status Lamp */
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      padding: 5px 12px; border-radius: 999px;
-      font-size: 0.78rem; color: var(--text);
-    }
-    .lamp {
-      width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0;
-    }
-    .lamp.green {
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green), 0 0 20px var(--green);
-      animation: pulseGreen 1.6s infinite;
-    }
-    .lamp.yellow {
-      background: var(--yellow);
-      box-shadow: 0 0 10px var(--yellow), 0 0 20px var(--yellow);
-      animation: pulseYellow 1.4s infinite;
-    }
-    .lamp.red {
-      background: var(--red);
-      box-shadow: 0 0 10px var(--red), 0 0 20px var(--red);
-      animation: pulseRed 1.1s infinite;
-    }
-    @keyframes pulseGreen {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.85); }
-    }
-    @keyframes pulseYellow {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.85); }
-    }
-    @keyframes pulseRed {
-      0%, 100% { opacity: 1; transform: scale(1.08); }
-      50% { opacity: 0.25; transform: scale(0.82); }
-    }
-
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .btn {
-      border: none; border-radius: 10px; padding: 9px 15px;
-      font-weight: 700; font-size: 0.88rem; cursor: pointer;
-      transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--primary); color: #fff; }
-    .btn-danger { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
-    .btn-success { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
-    .btn-warning { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
-
-    /* Filters & Search */
-    .container { max-width: 1240px; margin: 22px auto; padding: 0 18px; }
-    .controls {
-      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
-      align-items: center; margin-bottom: 22px;
-    }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab {
-      background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      padding: 8px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.88rem;
-    }
-    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .search-box {
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      padding: 9px 14px; border-radius: 10px; width: 260px; max-width: 100%; font-size: 0.9rem;
-    }
-
-    /* Games Grid */
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 18px;
-    }
-    .game-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      overflow: hidden; transition: 0.25s; display: flex; flex-direction: column; position: relative;
-    }
-    .game-card:hover { transform: translateY(-4px); border-color: #374151; background: var(--card-hover); }
-    .game-card.sold-out { opacity: 0.78; }
-    .cover-wrap {
-      position: relative; width: 100%; height: 165px;
-      background: linear-gradient(135deg, #1e293b, #0f172a); overflow: hidden;
-    }
-    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .platform-badge {
-      position: absolute; top: 10px; right: 10px;
-      background: rgba(11,14,20,0.85); border: 1px solid var(--border);
-      padding: 3px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; color: var(--accent);
-    }
-    .discount-badge {
-      position: absolute; top: 10px; left: 10px;
-      background: var(--green); color: #052e16;
-      padding: 3px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 900;
-    }
-    .soldout-overlay {
-      position: absolute; inset: 0; background: rgba(11, 14, 20, 0.72);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .soldout-tag {
-      background: var(--red); color: #fff; font-weight: 900;
-      padding: 6px 16px; border-radius: 999px; font-size: 0.9rem;
-      box-shadow: 0 4px 15px rgba(239,68,68,0.5);
-    }
-    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
-    .game-title { font-size: 1.02rem; font-weight: 800; line-height: 1.35; }
-    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
-    .price-now { font-size: 1.18rem; font-weight: 900; color: var(--accent); }
-    .price-old { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 20px;
-    }
-    .modal.wide { max-width: 960px; }
-    .modal-header {
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
-    }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
-    .form-control {
-      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      padding: 10px 12px; border-radius: 10px; font-size: 0.9rem;
-    }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 600px) { .row-2 { grid-template-columns: 1fr; } }
-
-    /* Admin Dashboard Specific */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 18px; }
-    .kpi-card {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-    }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); }
-    .kpi-val { font-size: 1.35rem; font-weight: 900; color: var(--accent); margin-top: 4px; }
-    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    .admin-section { display: none; }
-    .admin-section.active { display: block; }
-    .admin-item {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; margin-bottom: 10px; display: flex; flex-wrap: wrap;
-      justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .preview-box {
-      width: 100%; height: 130px; border-radius: 10px; border: 1px dashed var(--border);
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-      background: var(--bg); margin-top: 6px;
-    }
-    .preview-box img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #1e293b; color: #fff; border: 1px solid var(--primary);
-      padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
-      z-index: 200; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOYO STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1f2430;--mut:#6f7686;--pri:#4f66d8;--acc:#2a9d8f;--hot:#d9774a;--bd:#e6e8ee;--glass:rgba(255,255,255,.88);--h1:#4f66d8;--h2:#2a9d8f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141a;--card:#1b1e27;--tx:#e9ebf1;--mut:#8d93a5;--bd:#2a2e3a;--glass:rgba(27,30,39,.9);--h1:#27305c;--h2:#1b4a4d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141a;--card:#1b1e27;--tx:#e9ebf1;--mut:#8d93a5;--bd:#2a2e3a;--glass:rgba(27,30,39,.9);--h1:#27305c;--h2:#1b4a4d;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Cairo',Tahoma,sans-serif}
+button{font-family:inherit;transition:background .2s,transform .15s,opacity .2s}
+header{flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--glass);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px max(14px,calc((100% - 1100px)/2))}
+.hl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:8px;direction:ltr;white-space:nowrap;font-family:'Orbitron',Impact,sans-serif;font-weight:800;font-size:20px;color:var(--tx)}
+.lm{width:1.7em;height:1.7em;flex:none}.lw{display:flex;flex-direction:column;line-height:1}.lw .w{color:var(--acc)}.lw b{color:var(--pri)}.lw small{font-size:.42em;letter-spacing:.38em;color:var(--mut);font-weight:700;margin-top:4px}
+.st-pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:4px 11px;font-size:12px;font-weight:700;color:var(--tx);max-width:100%}
+.lamp{width:10px;height:10px;border-radius:50%;flex:none}
+.lamp.green{background:#10b981;box-shadow:0 0 8px #10b981,0 0 14px #10b981;animation:blinkG 1.5s infinite}
+.lamp.yellow{background:#f59e0b;box-shadow:0 0 8px #f59e0b,0 0 14px #f59e0b;animation:blinkY 1.3s infinite}
+.lamp.red{background:#ef4444;box-shadow:0 0 8px #ef4444,0 0 14px #ef4444;animation:blinkR 1s infinite}
+@keyframes blinkG{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.82)}}
+@keyframes blinkY{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.28;transform:scale(.82)}}
+@keyframes blinkR{0%,100%{opacity:1;transform:scale(1.08)}50%{opacity:.22;transform:scale(.8)}}
+.top-ann{background:var(--pri);color:#fff;text-align:center;font-size:13px;font-weight:700;padding:6px 12px;display:none}
+.top-ann.on{display:block}
+.hr{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hb{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:7px 11px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.hb.p{background:var(--pri);color:#fff;border:0}
+.hb.adm-h{background:var(--acc);color:#fff;border:0}
+.hero{text-align:center;padding:36px 16px 30px;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2));border-bottom:1px solid var(--bd)}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,6vw,42px);font-weight:900;line-height:1.25}
+.hero h1 span{color:var(--pri);font-family:'Orbitron',Impact,sans-serif;display:block;font-size:clamp(34px,9vw,60px);letter-spacing:2px;direction:ltr}
+.hero p{margin:0 auto 18px;max-width:520px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:var(--card);border:1px solid var(--bd);color:var(--mut);border-radius:20px;padding:5px 12px;font-size:13px}
+.bar{max-width:1100px;margin:0 auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:12px}
+.bar input{padding:12px 16px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:400 15px 'Cairo',sans-serif;outline:none}
+.bar input:focus{border-color:var(--pri)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:22px;padding:8px 18px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--pri);color:#fff;border-color:transparent}
+.grid{max-width:1100px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.10)}
+.card.out{opacity:.78}
+.cover{filter:saturate(.7);height:160px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:900;font-size:17px;line-height:1.2;position:relative;text-shadow:0 2px 8px rgba(0,0,0,.6);direction:ltr;text-align:left}
+.cover:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.28),transparent 45%),linear-gradient(to top,rgba(0,0,0,.65),transparent 60%)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover:before{z-index:1}.cover span.t{position:relative;z-index:2}.badge,.hot,.sold-ov{z-index:2}
+.badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);border-radius:8px;padding:2px 9px;font-size:12px;font-weight:700}
+.hot{position:absolute;top:10px;right:10px;background:var(--hot);border-radius:8px;padding:2px 9px;font-size:11px;font-weight:700}
+.sold-ov{position:absolute;inset:0;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;direction:rtl}
+.sold-tag{background:#e5484d;color:#fff;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:900}
+.info{padding:12px;display:flex;flex-direction:column;gap:10px}
+.price{font-weight:900;font-size:19px;color:var(--acc)}.old{color:var(--mut);text-decoration:line-through;font-size:13px;margin-inline-start:6px;font-weight:400}
+.add{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:10px;font-weight:700;font-size:14px;cursor:pointer}
+.add:active{transform:scale(.97)}
+.add:disabled{background:var(--mut);cursor:not-allowed;opacity:.65}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9;display:none}.ov.on{display:block}
+#drawer{position:fixed;z-index:30;inset:0;background:var(--bg);padding:24px 16px;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:none}#drawer.open{display:block}#drawer>*{max-width:520px;margin-inline:auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.q{display:flex;align-items:center;gap:8px}.q button{width:26px;height:26px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;font-weight:700}
+#items{min-height:60px}
+.pay label{display:block;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;margin-top:6px;font-size:14px;cursor:pointer}
+.g-input{width:100%;margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:400 14px 'Cairo',sans-serif;outline:none}
+.g-input:focus{border-color:var(--pri)}
+.g-note{margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--card);border:1px dashed var(--pri);font-size:13px;line-height:1.6;color:var(--tx)}
+.maint-box{margin-top:12px;padding:12px;border-radius:12px;background:rgba(239,68,68,.12);border:1px solid #ef4444;color:#ef4444;font-size:13px;font-weight:700;text-align:center}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding:12px 0}
+.wa{display:block;width:100%;text-align:center;background:#25d366;color:#fff;border:0;text-decoration:none;border-radius:12px;padding:12px;font-weight:700;font-size:15px;cursor:pointer}
+#modal{position:fixed;z-index:30;inset:0;background:var(--bg);padding:24px 16px;padding-top:calc(24px + env(safe-area-inset-top,0px));overflow-y:auto;display:none}
+#modal>*{max-width:400px;margin-inline:auto}
+.dv{text-align:center;color:var(--mut);margin-top:14px;font-size:13px}
+#ap{position:fixed;z-index:30;inset:0;background:var(--bg);padding:24px 16px;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:none}#ap.on{display:block}#ap>*{max-width:480px;margin-inline:auto}
+.st{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column}.st b{font-size:18px;color:var(--acc)}.st span{font-size:12px;color:var(--mut)}
+.oc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:10px}
+.gbtn{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:15px;cursor:pointer}
+#adp{position:fixed;z-index:30;inset:0;background:var(--bg);padding:24px 16px;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:none}#adp.on{display:block;animation:pg .3s ease}#adp>*{max-width:640px;margin-inline:auto}
+.af-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:10px}
+.af-box label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:8px 0 4px}
+.af-inp{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:400 14px 'Cairo',sans-serif;outline:none}
+.af-inp:focus{border-color:var(--pri)}
+.af-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.img-prev{margin-top:8px;height:110px;border-radius:10px;border:1px dashed var(--bd);background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:12px;color:var(--mut)}
+.img-prev img{width:100%;height:100%;object-fit:cover}
+#om{position:fixed;z-index:12;top:50%;left:50%;transform:translate(-50%,-50%);width:min(380px,92%);background:var(--card);border-radius:20px;padding:20px;display:none;border:1px solid var(--bd)}
+#modal.on,#om.on{display:block}
+#om textarea{width:100%;height:170px;margin:10px 0;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:400 13px 'Cairo',sans-serif;resize:none}
+#om .wa{margin-top:8px}
+#modal input{width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:400 15px 'Cairo',sans-serif}
+.mt{display:flex;gap:8px;margin-bottom:6px}.mt .tab{flex:1}
+.err{color:#e5484d;font-size:13px;min-height:20px;margin-top:8px}
+.link{background:none;border:0;color:var(--pri);font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(80px);background:#111;color:#fff;padding:10px 18px;border-radius:20px;z-index:60;transition:transform .25s;font-size:14px}
+#toast.on{transform:translateX(-50%)}
+@media(max-width:480px){.hb{padding:6px 9px;font-size:13px}.logo{font-size:17px}header{padding:8px 10px}.st-pill{font-size:11px;padding:3px 9px}}
+@keyframes pg{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bump{40%{transform:scale(1.2)}}
+#drawer.open,#modal.on,#ap.on{animation:pg .3s ease}
+.hero>*{animation:up .55s ease both}.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}
+.grid.go .card{animation:up .4s ease both}
+.grid.go .card:nth-child(2){animation-delay:.04s}.grid.go .card:nth-child(3){animation-delay:.08s}.grid.go .card:nth-child(4){animation-delay:.12s}.grid.go .card:nth-child(5){animation-delay:.16s}.grid.go .card:nth-child(6){animation-delay:.2s}.grid.go .card:nth-child(n+7){animation-delay:.24s}
+.bump{animation:bump .35s ease}
+.tab:hover,.hb:hover{opacity:.85}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{text-align:center;color:var(--mut);padding:24px 16px;font-size:13px;border-top:1px solid var(--bd);line-height:1.9}
+</style>
 </head>
 <body>
+<div class="top-ann" id="topAnn"></div>
+<header>
+<div class="hl">
+<span class="logo"><svg class="lm" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" style="fill:var(--pri)"/><rect x="5" y="12" width="30" height="17" rx="8.5" fill="#fff"/><path d="M13 16.5v7M9.5 20h7" stroke="#4f66d8" stroke-width="2.2" stroke-linecap="round"/><circle cx="26" cy="18.5" r="2" style="fill:var(--acc)"/><circle cx="30" cy="22.5" r="2" fill="#4f66d8"/></svg><span class="lw"><span class="w"><b>YO</b>YO</span><small>STORE</small></span></span>
+<span class="st-pill" id="stPill"><span class="lamp green" id="stLamp"></span><span id="stNote">الموقع يعمل بكفاءة ومفتوح للطلبات والدفع</span></span>
+</div>
+<div class="hr">
+<button class="hb" id="lg" onclick="toggleLang()"></button>
+<button class="hb adm-h" id="admBtn" style="display:none" onclick="openAdm()">🛠</button>
+<button class="hb" id="acct" onclick="acctClick()"></button>
+<button class="hb p" onclick="tog()">🛒 <span id="cnt">0</span></button>
+</div>
+</header>
+<section class="hero">
+<h1><b data-i="tag"></b></h1>
+<p data-i="sub"></p>
+<div class="chips"><span class="chip" data-i="c1"></span><span class="chip" data-i="c2"></span><span class="chip" data-i="c3"></span></div>
+</section>
+<div class="bar">
+<input id="q" data-ph="search" oninput="draw()">
+<div class="tabs" id="tabs"></div>
+</div>
+<main class="grid go" id="grid"></main>
+<footer><div>💳 Visa • 📱 Vodafone Cash • ⚡ InstaPay</div><div dir="ltr">WhatsApp: 01067269683</div><div>© YOYO STORE</div></footer>
 
-  <!-- Top Announcement Banner -->
-  <div id="promoBanner" class="promo-banner"></div>
+<div class="ov" id="ov" onclick="closeAll()"></div>
+<aside id="drawer">
+<div class="row" style="border:0"><b style="font-size:18px" data-i="yc"></b><button class="hb" onclick="tog()" data-i="back"></button></div>
+<div id="items"></div>
+<div class="pay"><b data-i="pay"></b>
+<label><input type="radio" name="pm" value="Visa" checked> 💳 <span data-i="visa"></span></label>
+<label><input type="radio" name="pm" value="Vodafone Cash"> 📱 <span data-i="voda"></span></label>
+<label><input type="radio" name="pm" value="InstaPay"> ⚡ <span data-i="insta"></span></label></div>
+<div style="display:flex;gap:6px;margin-top:12px">
+<input id="promoInp" class="g-input" style="margin-top:0" data-ph="pcode">
+<button type="button" class="hb" onclick="applyPromo()" data-i="papply"></button>
+</div>
+<div id="promoMsg" style="font-size:12px;margin-top:4px;font-weight:700"></div>
+<div id="guestBox"></div>
+<div class="total"><span data-i="total"></span><span id="tot"></span></div>
+<div id="coArea"></div>
+</aside>
 
-  <!-- Header -->
-  <header>
-    <div class="nav-wrap">
-      <div class="brand-group">
-        <div class="logo">YOYO STORE</div>
-        <!-- Live Site Status Lamp -->
-        <div class="status-pill" id="statusPill">
-          <span class="lamp green" id="statusLamp"></span>
-          <span id="statusText">الموقع يعمل بكفاءة ومفتوح لاستقبال الطلبات والدفع</span>
-        </div>
-      </div>
+<div id="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px"><span class="logo" style="font-size:26px"><svg class="lm" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" style="fill:var(--pri)"/><rect x="5" y="12" width="30" height="17" rx="8.5" fill="#fff"/><path d="M13 16.5v7M9.5 20h7" stroke="#4f66d8" stroke-width="2.2" stroke-linecap="round"/><circle cx="26" cy="18.5" r="2" style="fill:var(--acc)"/><circle cx="30" cy="22.5" r="2" fill="#4f66d8"/></svg><span class="lw"><span class="w"><b>YO</b>YO</span><small>STORE</small></span></span><button class="hb" onclick="closeAll()" data-i="back"></button></div><div id="gbox"></div><div class="err" id="gm" style="text-align:center"></div><div class="dv" data-i="or"></div>
+<div class="mt"><button class="tab" id="tl" onclick="mode('login')"></button><button class="tab" id="ts" onclick="mode('signup')"></button></div>
+<div id="nmw"><input id="nm" data-ph="name"></div>
+<input id="em" type="email" data-ph="email" dir="ltr">
+<input id="pw" type="password" data-ph="pass" dir="ltr">
+<div class="err" id="err"></div>
+<button class="wa" id="go" style="background:var(--pri)" onclick="submitAuth()"></button>
+</div>
+<div id="ap"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><span class="logo" style="font-size:26px"><svg class="lm" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" style="fill:var(--pri)"/><rect x="5" y="12" width="30" height="17" rx="8.5" fill="#fff"/><path d="M13 16.5v7M9.5 20h7" stroke="#4f66d8" stroke-width="2.2" stroke-linecap="round"/><circle cx="26" cy="18.5" r="2" style="fill:var(--acc)"/><circle cx="30" cy="22.5" r="2" fill="#4f66d8"/></svg><span class="lw"><span class="w"><b>YO</b>YO</span><small>STORE</small></span></span><button class="hb" onclick="closeAll()" data-i="back"></button></div><div id="apc"></div></div>
+<div id="adp"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><b style="font-size:20px">🛠 <span data-i="adm"></span></b><button class="hb" onclick="closeAll()" data-i="back"></button></div><div id="adc"></div></div>
+<div id="om"><b style="font-size:18px" data-i="oh"></b><textarea id="ot" readonly></textarea><div style="font-size:13px;color:var(--mut)" data-i="ohint"></div><button class="wa" style="background:var(--pri)" onclick="copyOrder()" data-i="ocopy"></button><a class="wa" id="wl" href="https://wa.me/201067269683" target="_blank" rel="noopener" data-i="oopen"></a></div>
+<div id="toast"></div>
 
-      <div class="nav-actions">
-        <button class="btn btn-warning" id="adminBtn" style="display:none;" onclick="openModal('adminModal')">
-          ⚙️ لوحة الإدارة
-        </button>
-        <button class="btn btn-outline" id="authBtn" onclick="handleAuthClick()">
-          تسجيل الدخول
-        </button>
-        <button class="btn btn-primary" onclick="openModal('cartModal')">
-          🛒 السلة (<span id="cartCount">0</span>)
-        </button>
-      </div>
-    </div>
-  </header>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var ADMIN = "yahyamohsn9z@gmail.com";
+var WA = "201067269683";
 
-  <!-- Main Storefront -->
-  <main class="container">
-    <div class="controls">
-      <div class="tabs" id="platformTabs">
-        <button class="tab active" data-filter="ALL" onclick="setFilter('ALL', this)">الكل</button>
-        <button class="tab" data-filter="PS5" onclick="setFilter('PS5', this)">PS5</button>
-        <button class="tab" data-filter="PS4" onclick="setFilter('PS4', this)">PS4</button>
-        <button class="tab" data-filter="PC" onclick="setFilter('PC', this)">PC</button>
-      </div>
-      <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن لعبة..." oninput="renderGames()" />
-    </div>
+// [name, platform, price, oldPrice, gradient, isBest, customImgUrl, inStock(1=yes,0=no), docId]
+var DEFAULT_G=[
+["God of War Ragnarök","PS5",1350,1600,"#c0392b,#2c3e50",0,"",1,null],
+["Spider-Man 2","PS5",1450,null,"#e74c3c,#1a1a6e",0,"",1,null],
+["EA FC 25","PS5",1200,1500,"#16a085,#0b3d2e",0,"",1,null],
+["Horizon Forbidden West","PS5",1250,null,"#e67e22,#0e4d64",0,"",1,null],
+["Astro Bot","PS5",1300,null,"#3498db,#1b2a6b",0,"",1,null],
+["Final Fantasy VII Rebirth","PS5",1400,1700,"#2ecc71,#123524",0,"",1,null],
+["Mortal Kombat 1","PS5",1100,1400,"#e74c3c,#111",0,"",1,null],
+["Gran Turismo 7","PS4",650,900,"#2980b9,#0a1f44",0,"",1,null],
+["The Last of Us Part II","PS4",550,750,"#7f8c8d,#2c3e1f",0,"",1,null],
+["Call of Duty","PS4",1100,1400,"#34495e,#111",0,"",1,null],
+["Ghost of Tsushima","PS4",600,850,"#c0392b,#3d1a1a",0,"",1,null],
+["Bloodborne","PS4",350,500,"#7b1e3a,#14080e",0,"",1,null],
+["Uncharted Collection","PS4",450,600,"#d68910,#3b2606",0,"",1,null],
+["GTA V","PC",450,650,"#27ae60,#0b2e1a",1,"",1,null],
+["Red Dead Redemption 2","PC",700,1000,"#a0522d,#3b1d0e",1,"",1,null],
+["Elden Ring","PC",1100,1300,"#d4a017,#3a2a05",1,"",1,null],
+["Cyberpunk 2077","PC",900,1200,"#f1c40f,#8e44ad",1,"",1,null],
+["EA FC 25","PC",1150,1450,"#16a085,#0b3d2e",1,"",1,null],
+["Hogwarts Legacy","PC",1000,1400,"#8e44ad,#1b1040",1,"",1,null],
+["Black Myth: Wukong","PC",1200,1500,"#e67e22,#2a1305",1,"",1,null],
+["Baldur’s Gate 3","PC",1250,1500,"#9b59b6,#1c1030",0,"",1,null],
+["Minecraft","PC",600,800,"#4caf50,#3e2723",0,"",1,null],
+["FIFA 23","PC",500,800,"#1abc9c,#0a2e2a",0,"",1,null],
+["Resident Evil 4","PC",700,1000,"#c0392b,#1a0a0a",0,"",1,null],
+["Forza Horizon 5","PC",850,1100,"#f39c12,#1a3a6b",0,"",1,null],
+["The Witcher 3","PC",350,550,"#95a5a6,#2c3e50",0,"",1,null],
+["Counter-Strike 2 Prime","PC",300,null,"#f1c40f,#34495e",0,"",1,null],
+["Assassin’s Creed Shadows","PC",1300,1600,"#8e1b1b,#1a1a1a",0,"",1,null]
+];
+var G=DEFAULT_G.map(function(x){return x.slice()});
 
-    <div class="grid" id="gamesGrid"></div>
-  </main>
+var T={ar:{tag:"عالم ألعاب PlayStation و PC",sub:"أحدث الألعاب بأسعار مميزة وتسليم سريع وضمان على كل لعبة",c1:"🚚 تسليم سريع",c2:"✅ ألعاب أصلية",c3:"💬 دعم واتساب",search:"ابحث: اسم اللعبة أو اختصارها (GTA, FIFA...)",all:"الكل",best:"🔥 الأكثر مبيعًا PC",add:"أضف للسلة",sold:"🚫 نفدت الكمية",unavail:"غير متاحة",egp:"ج.م",yc:"سلتك",pay:"طريقة الدفع",visa:"فيزا",voda:"فودافون كاش",insta:"إنستا باي",total:"الإجمالي",co:"إتمام الطلب عبر واتساب",empty:"السلة فاضية",none:"مفيش نتائج 🔍",login:"تسجيل الدخول",signup:"إنشاء حساب",logout:"خروج",name:"الاسم",email:"البريد الإلكتروني",pass:"كلمة المرور",hi:"أهلاً",added:"تمت الإضافة للسلة ✅",e1:"املأ كل الحقول",e2:"كلمة المرور 6 أحرف على الأقل",e3:"الحساب موجود، سجّل دخول",e4:"بيانات الدخول غلط",e5:"سجّل دخولك الأول لإتمام الطلب",hot:"🔥 الأكثر مبيعًا",lang:"English",back:"رجوع للمتجر",mem:"عضو منذ",ords:"الطلبات",spent:"إجمالي المشتريات",myo:"طلباتي ومشترياتي",noo:"لسه معملتش أي طلب",sent:"أُرسل عبر واتساب",wid:"رقم الطلب",pend:"قيد التأكيد",pendhint:"بعد ما تدفع ونأكد الدفع، الطلب هيظهر في طلباتك السابقة.",done:"طلباتي السابقة (مؤكدة)",refresh:"🔄 تحديث الحالة",conf:"✅ تم تأكيد الدفع",cancel:"حذف",adm:"لوحة الإدارة",cbtn:"تأكيد الدفع",ubtn:"إلغاء التأكيد",rev:"إيرادات مؤكدة",conf2:"مؤكدة",eg:"حصلت مشكلة، حاول تاني",pmn:"الدفع",or:"أو",gcont:"المتابعة بحساب جوجل",gno:"تسجيل جوجل غير مفعّل بعد: محتاج Client ID من Google Cloud ورابط موقعك الحقيقي",oh:"تفاصيل طلبك",ohint:"اتنسخ الطلب تلقائيًا. افتح واتساب والصقه في المحادثة وابعته.",ocopy:"نسخ الطلب",oopen:"فتح واتساب وإرسال الطلب",copied:"تم النسخ ✅",wm:"أهلاً، أنا",wo:"عايز أطلب:",wt:"الإجمالي",wp:"طريقة الدفع",gname:"اسمك (اختياري)",guest:"عميل زائر",gnote:"💡 يمكنك إنشاء حساب الآن لمتابعة حالة طلبك وحفظ سجل مشترياتك بسهولة.",gcta:"إنشاء حساب الآن ←",pcode:"كود الخصم (اختياري)",papply:"تطبيق",maintred:"🔴 الموقع تحت الصيانة الكاملة ولا يستقبل طلبات أو دفع حالياً.",st_g:"الموقع يعمل بكفاءة ومفتوح للطلبات والدفع",st_y:"صيانة جزئية — الموقع يستقبل الطلبات",st_r:"صيانة كاملة — متوقف عن الطلبات والدفع"},
+en:{tag:"Your PlayStation & PC Games World",sub:"Latest games at great prices, fast delivery and a warranty on every game",c1:"🚚 Fast delivery",c2:"✅ Genuine games",c3:"💬 WhatsApp support",search:"Search by name or shorthand (GTA, FIFA...)",all:"All",best:"🔥 PC Best Sellers",add:"Add to cart",sold:"🚫 Out of stock",unavail:"Unavailable",egp:"EGP",yc:"Your cart",pay:"Payment method",visa:"Visa",voda:"Vodafone Cash",insta:"InstaPay",total:"Total",co:"Checkout via WhatsApp",empty:"Your cart is empty",none:"No results 🔍",login:"Log in",signup:"Sign up",logout:"Log out",name:"Name",email:"Email",pass:"Password",hi:"Hi",added:"Added to cart ✅",e1:"Please fill in all fields",e2:"Password must be at least 6 characters",e3:"Account exists, please log in",e4:"Wrong email or password",e5:"Please log in first to checkout",hot:"🔥 Best seller",lang:"العربية",back:"Back to store",mem:"Member since",ords:"Orders",spent:"Total spent",myo:"My orders & purchases",noo:"You have no orders yet",sent:"Sent via WhatsApp",wid:"Order ID",pend:"Awaiting confirmation",pendhint:"Once you pay and we confirm the payment, the order will move to your previous orders.",done:"My previous orders (confirmed)",refresh:"🔄 Refresh status",conf:"✅ Payment confirmed",cancel:"Remove",adm:"Admin panel",cbtn:"Confirm payment",ubtn:"Undo confirmation",rev:"Confirmed revenue",conf2:"Confirmed",eg:"Something went wrong, try again",pmn:"Payment",or:"or",gcont:"Continue with Google",gno:"Google sign-in is not enabled yet: it needs a Google Cloud Client ID and your live site URL",oh:"Your order",ohint:"Order copied automatically. Open WhatsApp, paste it in the chat and send.",ocopy:"Copy order",oopen:"Open WhatsApp & send order",copied:"Copied ✅",wm:"Hi, I’m",wo:"I’d like to order:",wt:"Total",wp:"Payment",gname:"Your name (optional)",guest:"Guest customer",gnote:"💡 Create an account now to track your order status and easily save your purchase history.",gcta:"Create an account →",pcode:"Promo code (optional)",papply:"Apply",maintred:"🔴 Site is under full maintenance. Orders and payments are paused.",st_g:"Site is online & accepting orders",st_y:"Partial maintenance — still accepting orders",st_r:"Full maintenance — orders & payments paused"}};
 
-  <!-- Cart & Guest Checkout Modal -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>🛒 سلة المشتريات وإتمام الطلب</h3>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('cartModal')">✕</button>
-      </div>
+var lang="ar",plat="best",cart={},user=null,am="login";
+var siteCfg={color:"green",note:"",annOn:false,annTxt:""};
+var promos=[],appliedPromo=null,cloudGames=false;
 
-      <div id="cartItemsList" style="margin-bottom:14px;"></div>
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function t(k){return T[lang][k]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var e=document.getElementById("toast");e.textContent=m;e.classList.add("on");clearTimeout(window._t);window._t=setTimeout(function(){e.classList.remove("on")},1600)}
+function toggleLang(){setLang(window.lang=="ar"?"en":"ar")}
+function setLang(l){lang=l;ls("yy_lang",l);var h=document.documentElement;h.lang=l;h.dir=l=="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i)});
+document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
+document.getElementById("lg").textContent="🌐 "+t("lang");
+applySiteCfgUI();tabs();draw();upd();acctUI();mode(am)}
 
-      <!-- Promo Code Input -->
-      <div class="form-group" style="display:flex; gap:8px;">
-        <input type="text" id="promoInput" class="form-control" placeholder="عندك كود خصم؟ اكتبه هنا" />
-        <button class="btn btn-outline" onclick="applyPromo()">تطبيق</button>
-      </div>
+function applySiteCfgUI(){
+  var c=siteCfg.color||"green";
+  var lamp=document.getElementById("stLamp");
+  var note=document.getElementById("stNote");
+  if(lamp)lamp.className="lamp "+c;
+  var defNote=c=="green"?t("st_g"):c=="yellow"?t("st_y"):t("st_r");
+  if(note)note.textContent=(siteCfg.note&&siteCfg.note.trim())?siteCfg.note:defNote;
+  var ann=document.getElementById("topAnn");
+  if(ann){
+    if(siteCfg.annOn&&siteCfg.annTxt){ann.textContent=siteCfg.annTxt;ann.classList.add("on")}
+    else{ann.classList.remove("on")}
+  }
+  upd();
+}
 
-      <div style="background:var(--bg); padding:12px; border-radius:10px; margin-bottom:14px; border:1px solid var(--border);">
-        <div style="display:flex; justify-content:space-between; font-weight:800;">
-          <span>الإجمالي المطلوب:</span>
-          <span style="color:var(--accent); font-size:1.15rem;"><span id="cartTotal">0</span> ج.م</span>
-        </div>
-        <div id="discountNote" style="font-size:0.8rem; color:var(--green); margin-top:4px;"></div>
-      </div>
+function tabs(){var a=[["all",t("all")],["best",t("best")],["PS5","PS5"],["PS4","PS4"],["PC","PC"]];
+document.getElementById("tabs").innerHTML=a.map(function(x){return '<button class="tab'+(x[0]==plat?' on':'')+'" onclick="setP(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")}
+function setP(p){plat=p;tabs();var g=document.getElementById("grid");g.classList.remove("go");void g.offsetWidth;g.classList.add("go");draw()}
+function slug(n){return n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 
-      <div id="maintenanceBlockMsg" style="display:none; background:rgba(239,68,68,0.15); border:1px solid var(--red); color:#fca5a5; padding:12px; border-radius:10px; font-weight:700; text-align:center;">
-        🔴 الموقع تحت الصيانة الكاملة حالياً ومتوقف عن استقبال الطلبات والدفع. يرجى المحاولة لاحقاً.
-      </div>
+function card(g,i){
+  var avail=(g[7]===undefined||g[7]===1||g[7]===true);
+  var imgSrc=(g[6]&&g[6].trim())?g[6].trim():('images/'+slug(g[0])+'-'+g[1].toLowerCase()+'.jpg');
+  return '<div class="card'+(avail?'':' out')+'"><div class="cover" style="background:linear-gradient(160deg,'+(g[4]||"#4f66d8,#2a9d8f")+')"><img src="'+esc(imgSrc)+'" alt="" loading="lazy" onerror="this.remove()"><span class="badge">'+esc(g[1])+'</span>'+(g[5]?'<span class="hot">'+t("hot")+'</span>':'')+(avail?'':'<div class="sold-ov"><span class="sold-tag">'+t("sold")+'</span></div>')+'<span class="t">'+esc(g[0])+'</span></div><div class="info"><div class="price">'+g[2]+' '+t("egp")+(g[3]?'<span class="old">'+g[3]+'</span>':'')+'</div>'+(avail?'<button class="add" onclick="add('+i+')">'+t("add")+'</button>':'<button class="add" disabled>'+t("unavail")+'</button>')+'</div></div>';
+}
 
-      <form id="checkoutForm" onsubmit="submitOrder(event)">
-        <div class="form-group">
-          <label>الاسم (اختياري للزائر أو يملأ تلقائياً عند تسجيل الدخول)</label>
-          <input type="text" id="custName" class="form-control" placeholder="اكتب اسمك..." />
-        </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label>رقم الواتساب للتواصل واستلام اللعبة *</label>
-            <input type="tel" id="custPhone" class="form-control" required placeholder="010xxxxxxxx" />
-          </div>
-          <div class="form-group">
-            <label>طريقة الدفع *</label>
-            <select id="payMethod" class="form-control">
-              <option value="فودافون كاش">فودافون كاش (010xxxxxxxx)</option>
-              <option value="إنستاباي InstaPay">إنستاباي InstaPay</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label>رقم المحفظة المحوّل منها أو مرجع التحويل *</label>
-          <input type="text" id="transferRef" class="form-control" required placeholder="مثال: 01012345678 أو رقم العملية" />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">
-          ✅ تأكيد وإرسال الطلب
-        </button>
-        <p id="guestLoginHint" style="font-size:0.8rem; color:var(--muted); text-align:center; margin-top:8px;">
-          يمكنك الطلب كزائر فوراً، أو <a href="#" onclick="handleAuthClick(); return false;" style="color:var(--accent);">تسجيل الدخول بحساب Google</a> لحفظ سجل طلباتك.
-        </p>
-      </form>
-    </div>
-  </div>
+var AL={
+"God of War Ragnarök":"gow gowr god war kratos ragnarok جود اوف وار جاد اوف وار كريتوس",
+"Spider-Man 2":"spiderman spider man marvel سبايدر مان سبايدرمان الرجل العنكبوت",
+"EA FC 25":"fifa fifa25 fc25 ea fc football soccer فيفا اف سي كورة",
+"Horizon Forbidden West":"hfw horizon هورايزن",
+"Astro Bot":"astrobot استرو بوت",
+"Final Fantasy VII Rebirth":"ff7 ffvii ff 7 rebirth فاينل فانتزي",
+"Mortal Kombat 1":"mk mk1 mortal kombat مورتال كومبات",
+"Gran Turismo 7":"gt7 gt gran turismo racing جران توريزمو سباق",
+"The Last of Us Part II":"tlou tlou2 last of us part 2 لاست اوف اس",
+"Call of Duty":"cod كول اوف ديوتي كود",
+"Ghost of Tsushima":"got tsushima جوست اوف تسوشيما",
+"Bloodborne":"bb بلاد بورن",
+"Uncharted Collection":"uncharted انشارتد",
+"GTA V":"gta gta5 gta 5 grand theft auto جتا جي تي اي جي تي ايه",
+"Red Dead Redemption 2":"rdr rdr2 red dead ريد ديد",
+"Elden Ring":"er elden الدن رينج",
+"Cyberpunk 2077":"cp2077 cp77 cyberpunk سايبر بانك",
+"Hogwarts Legacy":"hl harry potter هاري بوتر هوجورتس",
+"Black Myth: Wukong":"wukong bmw black myth ووكونج بلاك ميث",
+"Baldur’s Gate 3":"bg3 baldurs gate بالدرز جيت",
+"Minecraft":"mc ماين كرافت ماينكرافت",
+"FIFA 23":"fifa fifa23 فيفا",
+"Resident Evil 4":"re4 resident evil ريزدنت ايفل",
+"Forza Horizon 5":"fh5 forza racing فورزا سباق",
+"The Witcher 3":"tw3 witcher ويتشر",
+"Counter-Strike 2 Prime":"cs2 csgo cs counter strike كاونتر سترايك",
+"Assassin’s Creed Shadows":"ac ac shadows assassins creed اساسنز كريد"};
+function nz(x){return x.normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f]/g,"").toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^a-z0-9\u0600-\u06ff ]+/g," ").replace(/\s+/g," ").trim()}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=1;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
+function hay(g){if(!g._h){var n=nz(g[0]),a=nz(AL[g[0]]||""),pl=g[1].toLowerCase(),all=n.split(" ").filter(Boolean),ac1=all.map(function(x){return x[0]}).join(""),ac2=all.filter(function(x){return x!="of"&&x!="the"}).map(function(x){return x[0]}).join("");g._h={n:n,f:n+" "+a+" "+pl+" "+ac1+" "+ac2,c:(n+a+pl).replace(/ /g,"")+ac1+ac2,w:(n+" "+a+" "+pl).split(" ").filter(Boolean)}}return g._h}
+function sc(g,q){var h=hay(g),c=q.replace(/ /g,"");if(h.n.indexOf(q)==0)return 5;if(h.n.indexOf(q)>=0)return 4;if(c.length>1&&h.c.indexOf(c)>=0)return 3;
+var tk=q.split(" "),s=3;for(var k=0;k<tk.length;k++){var x=tk[k];if(h.f.indexOf(x)>=0)continue;var ok=false;if(x.length>=4){var th=x.length>=7?2:1;for(var j=0;j<h.w.length&&!ok;j++){if(lev(x,h.w[j].slice(0,x.length))<=th)ok=true}}if(!ok)return 0;s=2}return s}
+function draw(){var q=nz(document.getElementById("q").value),L=[];
+G.forEach(function(g,i){var ok=plat=="all"||(plat=="best"?g[5]:g[1]==plat);if(!ok)return;var v=q?sc(g,q):1;if(v)L.push([v,i])});
+if(q)L.sort(function(x,y){return y[0]-x[0]||x[1]-y[1]});
+var h=L.map(function(x){return card(G[x[1]],x[1])}).join("");
+document.getElementById("grid").innerHTML=h||'<div class="empty">'+t("none")+'</div>'}
+function add(i){var g=G[i];if(!g||(g[7]!==undefined&&!g[7]))return;cart[i]=(cart[i]||0)+1;upd();toast(t("added"));var c=document.getElementById("cnt").parentNode;c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];upd()}
+function tog(){renderGuestBox();document.getElementById("drawer").classList.toggle("open");document.getElementById("ov").classList.toggle("on",document.getElementById("drawer").classList.contains("open"))}
+function closeAll(){try{if(location.hash=="#login")history.replaceState(null,"",location.pathname+location.search)}catch(e){}document.getElementById("drawer").classList.remove("open");document.getElementById("modal").classList.remove("on");document.getElementById("om").classList.remove("on");document.getElementById("ap").classList.remove("on");document.getElementById("adp").classList.remove("on");document.getElementById("ov").classList.remove("on")}
+function renderGuestBox(){var gb=document.getElementById("guestBox");if(!gb)return;if(user){gb.innerHTML="";return}
+var oldVal=(document.getElementById("gname")||{}).value||"";
+gb.innerHTML='<input id="gname" class="g-input" placeholder="'+esc(t("gname"))+'" value="'+esc(oldVal)+'">'
++'<div class="g-note"><div>'+t("gnote")+'</div><button type="button" class="link" style="margin-top:4px;font-size:13px" onclick="openModal(\'signup\')">'+t("gcta")+'</button></div>'}
 
-  <!-- EXCLUSIVE ADMIN DASHBOARD MODAL -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal wide">
-      <div class="modal-header">
-        <h3>👑 لوحة التحكم الشاملة — YOYO STORE</h3>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('adminModal')">✕ إغلاق</button>
-      </div>
+function applyPromo(){
+  var inp=document.getElementById("promoInp");
+  var msg=document.getElementById("promoMsg");
+  if(!inp||!msg)return;
+  var code=inp.value.trim().toUpperCase();
+  var found=promos.filter(function(p){return p.code==code})[0];
+  if(!found){appliedPromo=null;msg.style.color="#e5484d";msg.textContent=lang=="ar"?"❌ كود غير صحيح":"❌ Invalid code";}
+  else{appliedPromo=found;msg.style.color="var(--acc)";msg.textContent=(lang=="ar"?"✅ خصم ":"✅ Discount ")+found.pct+"% ("+found.code+")";}
+  upd();
+}
 
-      <!-- KPIs -->
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">إجمالي المبيعات المؤكدة</div>
-          <div class="kpi-val"><span id="kpiRevenue">0</span> ج.م</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">طلبات بانتظار المراجعة</div>
-          <div class="kpi-val" style="color:var(--yellow);" id="kpiPending">0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">الألعاب المتاحة</div>
-          <div class="kpi-val" style="color:var(--green);" id="kpiAvailable">0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">ألعاب نفدت الكمية</div>
-          <div class="kpi-val" style="color:var(--red);" id="kpiSoldOut">0</div>
-        </div>
-      </div>
+function upd(){var tot=0,n=0,h="";
+Object.keys(cart).forEach(function(i){var g=G[i];if(!g){delete cart[i];return}var q=cart[i];tot+=g[2]*q;n+=q;h+='<div class="row"><span style="direction:ltr;unicode-bidi:plaintext">'+esc(g[0])+' <small>('+g[1]+')</small><br><b>'+g[2]+' '+t("egp")+'</b></span><span class="q"><button onclick="chg('+i+',-1)">−</button><b>'+q+'</b><button onclick="chg('+i+',1)">+</button></span></div>'});
+if(appliedPromo&&tot>0){tot=Math.max(0,Math.round(tot*(1-appliedPromo.pct/100)))}
+document.getElementById("cnt").textContent=n;
+document.getElementById("items").innerHTML=h||'<div class="empty">'+t("empty")+'</div>';
+document.getElementById("tot").textContent=tot+" "+t("egp");
+var coArea=document.getElementById("coArea");
+if(coArea){
+  if(siteCfg.color=="red"){coArea.innerHTML='<div class="maint-box">'+t("maintred")+'</div>'}
+  else{coArea.innerHTML='<button class="wa" onclick="checkout()">'+t("co")+'</button>'}
+}
+renderGuestBox()}
 
-      <!-- Admin Navigation Tabs -->
-      <div class="admin-tabs">
-        <button class="tab active" onclick="switchAdminTab('secOrders', this)">📦 الطلبات (<span id="ordersCountBadge">0</span>)</button>
-        <button class="tab" onclick="switchAdminTab('secGames', this)">🎮 إدارة الألعاب والصور</button>
-        <button class="tab" onclick="switchAdminTab('secStatus', this)">🚦 لمبة الحالة والشريط الإعلاني</button>
-        <button class="tab" onclick="switchAdminTab('secPromos', this)">🎟️ كوبونات الخصم</button>
-      </div>
+function pm(){return document.querySelector('input[name="pm"]:checked').value}
+function checkout(){if(siteCfg.color=="red"){toast(t("maintred"));return}if(!Object.keys(cart).length){toast(t("empty"));return}
+var gInp=document.getElementById("gname");
+var cname=user?user.name:((gInp&&gInp.value.trim())?gInp.value.trim():t("guest"));
+var cuid=user?user.uid:"guest";
+var sub=0,id="YY"+Math.random().toString(36).slice(2,8).toUpperCase(),its=[],m=t("wm")+" "+cname+"\n"+t("wid")+": "+id+"\n"+t("wo")+"\n";
+Object.keys(cart).forEach(function(i){var g=G[i];sub+=g[2]*cart[i];its.push({n:g[0],p:g[1],q:cart[i],pr:g[2]});m+="- "+g[0]+" ("+g[1]+") x"+cart[i]+" = "+g[2]*cart[i]+" "+t("egp")+"\n"});
+var tot=appliedPromo?Math.max(0,Math.round(sub*(1-appliedPromo.pct/100))):sub;
+if(appliedPromo)m+="Promo: "+appliedPromo.code+" (-"+appliedPromo.pct+"%)\n";
+m+=t("wt")+": "+tot+" "+t("egp")+"\n"+t("wp")+": "+pm();
+var o={id:id,d:Date.now(),tot:tot,pm:pm(),it:its,st:"pending"};
+if(useFB){
+  db.collection("orders").add({uid:cuid,name:cname,items:its,total:tot,pay:o.pm,status:"pending",ref:id,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){})
+}else if(user){
+  var O=orders();O.unshift(o);saveOrders(O)
+}
+if(API){try{fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({id:id,name:cname,items:its.map(function(x){return x.n+" ("+x.p+") x"+x.q}).join(" | "),total:tot,pay:o.pm})})}catch(e){}}
+var url="https://wa.me/"+WA+"?text="+encodeURIComponent(m);var w=null;try{w=window.open(url,"_blank")}catch(e){}if(!w){document.getElementById("ot").value=m;document.getElementById("wl").href=url;document.getElementById("drawer").classList.remove("open");document.getElementById("om").classList.add("on");document.getElementById("ov").classList.add("on");copyOrder()}cart={};appliedPromo=null;upd()}
+function copyOrder(){var e=document.getElementById("ot");e.focus();e.select();try{navigator.clipboard.writeText(e.value)}catch(x){}try{document.execCommand("copy")}catch(x){}toast(t("copied"))}
+function acctUI(){
+  document.getElementById("acct").textContent=user?"👤 "+user.name.split(" ")[0]:"👤 "+t("login");
+  var ab=document.getElementById("admBtn");
+  if(ab){if(isAdmin()){ab.style.display="inline-block";ab.textContent="🛠 "+t("adm")}else{ab.style.display="none"}}
+  renderGuestBox();
+}
+function acctClick(){if(user)openAcct();else openModal("login")}
+function logout(){if(useFB)auth.signOut();user=null;ls("yy_user","");acctUI();closeAll();toast(t("logout")+" ✓")}
+function orders(){if(useFB)return ORD;try{return JSON.parse(ls("yy_orders_"+user.email)||"[]")}catch(e){return[]}}
+function saveOrders(O){if(useFB)return;ls("yy_orders_"+user.email,JSON.stringify(O))}
+function sync(){var O=orders(),ids=O.filter(function(o){return o.st!="confirmed"}).map(function(o){return o.id});if(!API||!ids.length)return Promise.resolve();
+return fetch(API+"?ids="+ids.join(",")).then(function(r){return r.json()}).then(function(R){var ch=false;O.forEach(function(o){if(R[o.id]=="confirmed"&&o.st!="confirmed"){o.st="confirmed";ch=true}});if(ch)saveOrders(O)}).catch(function(){})}
+function fd(d){return new Date(d).toLocaleDateString(lang=="ar"?"ar-EG":"en-GB")}
+function openAcct(){if(!user){openModal("login");return}document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("on");renderAcct();document.getElementById("ap").classList.add("on");sync().then(function(){if(document.getElementById("ap").classList.contains("on"))renderAcct()})}
+function ocard(o,p){return '<div class="oc"><div style="display:flex;justify-content:space-between"><b dir="ltr">#'+o.id+'</b><span style="color:var(--mut);font-size:13px">'+fd(o.d)+'</span></div>'+o.it.map(function(x){return '<div style="font-size:14px;direction:ltr;unicode-bidi:plaintext;margin-top:4px">'+esc(x.n)+' ('+x.p+') \u00d7'+x.q+' \u2014 '+x.pr*x.q+' '+t("egp")+'</div>'}).join("")+'<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:14px"><span>'+t("pmn")+': '+esc(o.pm)+'</span><b style="color:var(--acc)">'+o.tot+' '+t("egp")+'</b></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--mut)"><span>'+(p?'\u23f3 '+t("pend"):t("conf"))+'</span>'+(p?'<button class="link" onclick="cancelO(\''+o.id+'\')">'+t("cancel")+'</button>':'')+'</div></div>'}
+function cancelO(id){if(useFB){var o=ORD.filter(function(x){return x.id==id})[0];if(o)db.collection("orders").doc(o.docId).delete().catch(function(){toast(t("eg"))});return}saveOrders(orders().filter(function(o){return o.id!=id}));renderAcct()}
+function refreshO(){toast("...");sync().then(renderAcct)}
+function renderAcct(){var O=orders(),C=O.filter(function(o){return o.st=="confirmed"}),P=O.filter(function(o){return o.st!="confirmed"}),sp=0;C.forEach(function(o){sp+=o.tot});
+var h='<div style="text-align:center"><div style="width:76px;height:76px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center">'+esc(user.name.charAt(0).toUpperCase())+'</div><b style="font-size:20px">'+esc(user.name)+'</b><div dir="ltr" style="color:var(--mut);font-size:14px">'+esc(user.email)+(user.g?' \u2022 Google':'')+'</div><div style="color:var(--mut);font-size:13px;margin-top:4px">'+t("mem")+": "+(user.since?fd(user.since):"-")+'</div></div>';
+h+='<div style="display:flex;gap:10px;margin:18px auto"><div class="st"><b>'+C.length+'</b><span>'+t("ords")+'</span></div><div class="st"><b>'+sp+' '+t("egp")+'</b><span>'+t("spent")+'</span></div></div>';
+if(P.length){h+='<b>'+t("pend")+'</b><div style="color:var(--mut);font-size:13px;margin-top:2px">'+t("pendhint")+'</div>'+P.map(function(o){return ocard(o,1)}).join("")+(API?'<button class="hb" style="margin-top:10px" onclick="refreshO()">'+t("refresh")+'</button>':'')+'<div style="height:16px"></div>'}
+h+='<b>'+t("done")+'</b>'+(C.length?C.map(function(o){return ocard(o,0)}).join(""):'<div class="empty" style="padding:24px">'+t("noo")+'</div>');
+if(isAdmin())h+='<button class="hb p" style="width:100%;margin-top:14px" onclick="openAdm()">\ud83d\udee0 '+t("adm")+'</button>';
+h+='<button class="wa" style="background:#e5484d;margin-top:18px" onclick="logout()">'+t("logout")+'</button>';
+document.getElementById("apc").innerHTML=h}
+function openModal(m){mode(m);document.getElementById("drawer").classList.remove("open");document.getElementById("ov").classList.remove("on");document.getElementById("modal").classList.add("on");try{history.replaceState(null,"","#login")}catch(e){}}
+function mode(m){am=m;var s=m=="signup";
+document.getElementById("nmw").style.display=s?"block":"none";
+document.getElementById("tl").className="tab"+(s?"":" on");document.getElementById("ts").className="tab"+(s?" on":"");
+document.getElementById("tl").textContent=t("login");document.getElementById("ts").textContent=t("signup");
+document.getElementById("go").textContent=s?t("signup"):t("login");document.getElementById("err").textContent="";gInit()}
+var GCID="";var API="";function gSign(){var g=document.getElementById("gm");g.textContent="";auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){if(e.code!="auth/popup-closed-by-user"&&e.code!="auth/cancelled-popup-request")g.textContent=e.code=="auth/unauthorized-domain"?"Authorized domain? (Firebase Console > Auth > Settings)":t("eg")})}
+function gMsg(){if(useFB){gSign();return}document.getElementById("gm").textContent=t("gno");toast(t("gno"))}
+function gInit(){var b=document.getElementById("gbox");
+if(!GCID){b.innerHTML='<button class="gbtn" onclick="gMsg()"><svg width="20" height="20" viewBox="0 0 48 48" style="vertical-align:middle"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>  '+t("gcont")+'</button>';return}
+if(window.google&&google.accounts){b.innerHTML="";google.accounts.id.initialize({client_id:GCID,callback:gCb});google.accounts.id.renderButton(b,{theme:"outline",size:"large",width:360,text:"continue_with"})}
+else if(!window._gs){window._gs=1;var s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=gInit;document.head.appendChild(s)}}
+function gCb(r){try{var p=JSON.parse(decodeURIComponent(escape(atob(r.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))));var sk="yy_s_"+p.email;if(!ls(sk))ls(sk,Date.now());user={name:p.name||p.email,email:p.email,since:+ls(sk),g:1};ls("yy_user",JSON.stringify(user));acctUI();closeAll();toast(t("hi")+" "+user.name)}catch(e){toast(t("e4"))}}
+async function hash(s){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
+function users(){try{return JSON.parse(ls("yy_users")||"{}")}catch(e){return{}}}
+async function submitAuth(){var nm=document.getElementById("nm").value.trim(),em=document.getElementById("em").value.trim().toLowerCase(),pw=document.getElementById("pw").value,er=document.getElementById("err"),U=users();
+if(!em||!pw||(am=="signup"&&!nm)){er.textContent=t("e1");return}
+if(useFB){fbAuth(nm,em,pw,er);return}
+var h=await hash(pw);
+if(am=="signup"){if(pw.length<6){er.textContent=t("e2");return}if(U[em]){er.textContent=t("e3");return}var d=Date.now();U[em]={name:nm,h:h,d:d};ls("yy_users",JSON.stringify(U));user={name:nm,email:em,since:d}}
+else{if(!U[em]||U[em].h!=h){er.textContent=t("e4");return}user={name:U[em].name,email:em,since:U[em].d}}
+ls("yy_user",JSON.stringify(user));acctUI();closeAll();toast(t("hi")+" "+user.name+" 👋")}
 
-      <!-- 1. ORDERS SECTION -->
-      <div id="secOrders" class="admin-section active">
-        <div id="adminOrdersList"></div>
-      </div>
+var FBC={apiKey:"AIzaSyBJfpMBqBcuyJyC6Z363ArvYMG6xAJnPog",authDomain:"yoyo-store-daaa0.firebaseapp.com",projectId:"yoyo-store-daaa0",storageBucket:"yoyo-store-daaa0.firebasestorage.app",messagingSenderId:"161260200064",appId:"1:161260200064:web:da4314d6659a9b5c3a0665",measurementId:"G-L4L9RZ8T2Z"};
+var useFB=false,auth=null,db=null,ORD=[],ordUnsub=null,ADM=[],admUnsub=null,admF="all",admTab="orders",editDocId=null;
+try{if(window.firebase){firebase.initializeApp(FBC);auth=firebase.auth();db=firebase.firestore();useFB=true}}catch(e){useFB=false}
+function isAdmin(){return !!(useFB&&user&&ADMIN&&user.email&&user.email.trim().toLowerCase()==ADMIN.trim().toLowerCase())}
+function mapO(d){var x=d.data();return{id:x.ref||d.id,docId:d.id,d:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():Date.now(),tot:Number(x.total)||0,pm:x.pay||"",it:x.items||[],st:x.status,name:x.name||"",uid:x.uid||""}}
+function fbUser(u){user={name:u.displayName||(u.email||"").split("@")[0],email:u.email,uid:u.uid,since:Date.parse(u.metadata.creationTime)||Date.now(),g:u.providerData.some(function(p){return p.providerId=="google.com"})};acctUI()}
+function fbAuth(nm,em,pw,er){var pr=am=="signup"?auth.createUserWithEmailAndPassword(em,pw).then(function(c){return c.user.updateProfile({displayName:nm})}).then(function(){return auth.currentUser.reload()}).then(function(){fbUser(auth.currentUser)}):auth.signInWithEmailAndPassword(em,pw);
+pr.catch(function(e){var c=e.code||"";er.textContent=c=="auth/email-already-in-use"?t("e3"):c=="auth/weak-password"?t("e2"):(c=="auth/invalid-credential"||c=="auth/wrong-password"||c=="auth/user-not-found"||c=="auth/invalid-email")?t("e4"):t("eg")})}
+function il(x){return '<div style="font-size:14px;direction:ltr;unicode-bidi:plaintext;margin-top:4px">'+esc(x.n)+' ('+esc(x.p)+') \u00d7'+x.q+' \u2014 '+x.pr*x.q+' '+t("egp")+'</div>'}
 
-      <!-- 2. GAMES MANAGEMENT SECTION -->
-      <div id="secGames" class="admin-section">
-        <div style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:16px;">
-          <h4 id="gameFormTitle" style="margin-bottom:10px; color:var(--accent);">➕ إضافة لعبة جديدة / تعديل لعبة</h4>
-          <input type="hidden" id="editGameId" />
-          <div class="row-2">
-            <div class="form-group">
-              <label>اسم اللعبة *</label>
-              <input type="text" id="gName" class="form-control" placeholder="مثال: Red Dead Redemption 2" />
-            </div>
-            <div class="form-group">
-              <label>المنصة *</label>
-              <select id="gPlatform" class="form-control">
-                <option value="PS5">PS5</option>
-                <option value="PS4">PS4</option>
-                <option value="PC">PC</option>
-              </select>
-            </div>
-          </div>
-          <div class="row-2">
-            <div class="form-group">
-              <label>السعر الحالي (ج.م) *</label>
-              <input type="number" id="gPrice" class="form-control" placeholder="مثال: 450" />
-            </div>
-            <div class="form-group">
-              <label>السعر قبل الخصم (اختياري لإظهار خصم %)</label>
-              <input type="number" id="gOldPrice" class="form-control" placeholder="مثال: 700" />
-            </div>
-          </div>
-          <div class="row-2">
-            <div class="form-group">
-              <label>رابط صورة الغلاف المباشر (URL)</label>
-              <input type="url" id="gImg" class="form-control" placeholder="https://..." oninput="previewGameImg(this.value)" />
-            </div>
-            <div class="form-group">
-              <label>حالة التوفر</label>
-              <select id="gInStock" class="form-control">
-                <option value="true">✅ متاحة للبيع</option>
-                <option value="false">🚫 غير متاحة / نفدت الكمية</option>
-              </select>
-            </div>
-          </div>
-          <div class="preview-box" id="gImgPreviewBox">
-            <span style="font-size:0.8rem; color:var(--muted);">معاينة صورة الغلاف ستظهر هنا</span>
-          </div>
-          <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="saveGame()">💾 حفظ اللعبة</button>
-            <button class="btn btn-outline" onclick="resetGameForm()">إلغاء التعديل / تفريغ</button>
-            <button class="btn btn-success" onclick="syncDefaultGamesToCloud()">☁️ رفع كل الألعاب الافتراضية لقاعدة البيانات</button>
-          </div>
-        </div>
+if(useFB){
+  db.collection("settings").doc("store").onSnapshot(function(sn){
+    if(sn.exists){var d=sn.data();siteCfg={color:d.color||"green",note:d.note||"",annOn:!!d.annOn,annTxt:d.annTxt||""};applySiteCfgUI()}
+  },function(){});
 
-        <h4 style="margin-bottom:10px;">قائمة الألعاب الحالية (تعديل السعر / الصورة / التوفر)</h4>
-        <div id="adminGamesList"></div>
-      </div>
-
-      <!-- 3. SITE STATUS LAMP & BANNER SECTION -->
-      <div id="secStatus" class="admin-section">
-        <div style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:16px;">
-          <h4 style="margin-bottom:12px;">🚦 التحكم في لمبة حالة الموقع (تظهر للجميع أعلى المتجر)</h4>
-
-          <div class="form-group">
-            <label>اختر حالة الموقع الحالية:</label>
-            <select id="setLampColor" class="form-control" onchange="updateStatusNoteDefault()">
-              <option value="green">🟢 أخضر — الموقع يعمل بكفاءة ومفتوح لاستقبال الطلبات والدفع</option>
-              <option value="yellow">🟡 أصفر — الموقع تحت الصيانة الجزئية ولكنه يستقبل الطلبات</option>
-              <option value="red">🔴 أحمر — صيانة كاملة (لا يستقبل طلبات ولا دفع)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>الملاحظة التوضيحية الصغيرة بجانب اللمبة:</label>
-            <input type="text" id="setLampNote" class="form-control" />
-          </div>
-
-          <hr style="border-color:var(--border); margin:16px 0;" />
-
-          <h4 style="margin-bottom:12px;">📢 شريط الإعلانات والعروض أعلى الصفحة</h4>
-          <div class="form-group">
-            <label>تفعيل الشريط الإعلاني:</label>
-            <select id="setBannerActive" class="form-control">
-              <option value="true">مفعّل (يظهر أعلى الموقع)</option>
-              <option value="false">مخفي</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>نص الإعلان أو العرض:</label>
-            <input type="text" id="setBannerText" class="form-control" placeholder="مثال: 🔥 عروض الويك إند! استخدم كود YOYO10 واحصل على خصم 10%" />
-          </div>
-
-          <button class="btn btn-primary" onclick="saveStoreSettings()">💾 حفظ وتطبيق الحالة فوراً على الموقع</button>
-        </div>
-      </div>
-
-      <!-- 4. PROMO CODES SECTION -->
-      <div id="secPromos" class="admin-section">
-        <div style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:14px;">
-          <h4 style="margin-bottom:10px;">➕ إنشاء كود خصم جديد</h4>
-          <div class="row-2">
-            <div class="form-group">
-              <label>الكود (حروف إنجليزية بدون مسافات)</label>
-              <input type="text" id="pCode" class="form-control" placeholder="مثال: YOYO15" />
-            </div>
-            <div class="form-group">
-              <label>نسبة الخصم (%)</label>
-              <input type="number" id="pPercent" class="form-control" placeholder="مثال: 15" min="1" max="90" />
-            </div>
-          </div>
-          <button class="btn btn-primary" onclick="addPromoCode()">➕ إضافة الكود</button>
-        </div>
-        <div id="adminPromosList"></div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc,
-      onSnapshot, query, orderBy, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    // ⚠️ مهم: ضع بيانات firebaseConfig الخاصة بمشروعك هنا (نفس الموجودة في ملفك السابق)
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
-    };
-
-    const ADMIN_EMAIL = "yahyamohsn9z@gmail.com";
-
-    // Default catalog with direct high-reliability Steam/Official CDN cover URLs
-    const DEFAULT_GAMES = [
-      { id: "gow-ragnarok-ps5", name: "God of War Ragnarök", platform: "PS5", price: 950, oldPrice: 1200, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg" },
-      { id: "spider-man-2-ps5", name: "Marvel's Spider-Man 2", platform: "PS5", price: 1100, oldPrice: 1350, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/header.jpg" },
-      { id: "ea-fc-25-ps5", name: "EA SPORTS FC 25", platform: "PS5", price: 850, oldPrice: 1100, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2669320/header.jpg" },
-      { id: "horizon-fw-ps5", name: "Horizon Forbidden West", platform: "PS5", price: 750, oldPrice: 950, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420110/header.jpg" },
-      { id: "ffvii-rebirth-ps5", name: "Final Fantasy VII Rebirth", platform: "PS5", price: 1050, oldPrice: 0, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2909400/header.jpg" },
-      { id: "mk1-ps5", name: "Mortal Kombat 1", platform: "PS5", price: 700, oldPrice: 900, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971870/header.jpg" },
-
-      { id: "tlou2-ps4", name: "The Last of Us Part II", platform: "PS4", price: 550, oldPrice: 700, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2531310/header.jpg" },
-      { id: "ghost-tsushima-ps4", name: "Ghost of Tsushima", platform: "PS4", price: 500, oldPrice: 650, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg" },
-      { id: "cod-ps4", name: "Call of Duty", platform: "PS4", price: 600, oldPrice: 0, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/header.jpg" },
-      { id: "uncharted-ps4", name: "Uncharted Collection", platform: "PS4", price: 350, oldPrice: 450, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659420/header.jpg" },
-
-      { id: "rdr2-pc", name: "Red Dead Redemption 2", platform: "PC", price: 450, oldPrice: 700, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" },
-      { id: "gta-v-pc", name: "Grand Theft Auto V", platform: "PC", price: 350, oldPrice: 500, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" },
-      { id: "elden-ring-pc", name: "Elden Ring", platform: "PC", price: 650, oldPrice: 850, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg" },
-      { id: "cyberpunk-2077-pc", name: "Cyberpunk 2077", platform: "PC", price: 550, oldPrice: 750, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg" },
-      { id: "ea-fc-25-pc", name: "EA SPORTS FC 25", platform: "PC", price: 780, oldPrice: 1000, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2669320/header.jpg" },
-      { id: "hogwarts-pc", name: "Hogwarts Legacy", platform: "PC", price: 500, oldPrice: 750, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/header.jpg" },
-      { id: "wukong-pc", name: "Black Myth: Wukong", platform: "PC", price: 900, oldPrice: 1150, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg" },
-      { id: "bg3-pc", name: "Baldur's Gate 3", platform: "PC", price: 750, oldPrice: 950, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg" },
-      { id: "re4-pc", name: "Resident Evil 4 Remake", platform: "PC", price: 480, oldPrice: 650, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg" },
-      { id: "fh5-pc", name: "Forza Horizon 5", platform: "PC", price: 520, oldPrice: 700, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg" },
-      { id: "witcher3-pc", name: "The Witcher 3: Wild Hunt", platform: "PC", price: 250, oldPrice: 400, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg" },
-      { id: "cs2-pc", name: "Counter-Strike 2 Prime", platform: "PC", price: 490, oldPrice: 0, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header.jpg" },
-      { id: "ac-shadows-pc", name: "Assassin's Creed Shadows", platform: "PC", price: 980, oldPrice: 1200, inStock: true, img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/header.jpg" }
-    ];
-
-    let app, auth, db;
-    let currentUser = null;
-    let isAdmin = false;
-    let games = [...DEFAULT_GAMES];
-    let cloudGamesLoaded = false;
-    let orders = [];
-    let promos = [];
-    let cart = JSON.parse(localStorage.getItem("yoyo_cart") || "[]");
-    let activeFilter = "ALL";
-    let appliedPromo = null;
-    let storeSettings = {
-      lampColor: "green",
-      lampNote: "الموقع يعمل بكفاءة ومفتوح لاستقبال الطلبات والدفع",
-      bannerActive: false,
-      bannerText: ""
-    };
-
-    try {
-      app = initializeApp(firebaseConfig);
-      auth = getAuth(app);
-      db = getFirestore(app);
-      initRealtimeListeners();
-    } catch (e) {
-      console.warn("Firebase config pending:", e);
-    }
-
-    function initRealtimeListeners() {
-      onAuthStateChanged(auth, (user) => {
-        currentUser = user;
-        isAdmin = !!(user && user.email === ADMIN_EMAIL);
-        document.getElementById("adminBtn").style.display = isAdmin ? "inline-flex" : "none";
-        document.getElementById("authBtn").textContent = user ? `خروج (${user.displayName?.split(" ")[0] || "حسابي"})` : "تسجيل الدخول";
-        if (user) {
-          document.getElementById("custName").value = user.displayName || "";
-          document.getElementById("guestLoginHint").style.display = "none";
-        } else {
-          document.getElementById("guestLoginHint").style.display = "block";
-        }
-        if (isAdmin) listenOrders();
+  db.collection("games").orderBy("order","asc").onSnapshot(function(sn){
+    if(!sn.empty){
+      cloudGames=true;
+      G=sn.docs.map(function(doc){
+        var d=doc.data();
+        return [d.name,d.platform,Number(d.price)||0,d.oldPrice?Number(d.oldPrice):null,d.grad||"#4f66d8,#2a9d8f",d.best?1:0,d.img||"",d.inStock===false?0:1,doc.id];
       });
-
-      // Listen to Store Settings (Status Lamp & Banner)
-      onSnapshot(doc(db, "settings", "store"), (snap) => {
-        if (snap.exists()) {
-          storeSettings = { ...storeSettings, ...snap.data() };
-          applyStoreSettingsUI();
-        }
-      });
-
-      // Listen to Games Catalog
-      onSnapshot(collection(db, "games"), (snap) => {
-        if (!snap.empty) {
-          cloudGamesLoaded = true;
-          games = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        } else {
-          cloudGamesLoaded = false;
-          games = [...DEFAULT_GAMES];
-        }
-        renderGames();
-        renderAdminGames();
-        updateKPIs();
-      });
-
-      // Listen to Promo Codes
-      onSnapshot(collection(db, "promos"), (snap) => {
-        promos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderAdminPromos();
-      });
+    }else{
+      cloudGames=false;
+      G=DEFAULT_G.map(function(x){return x.slice()});
     }
+    draw();upd();
+    if(document.getElementById("adp").classList.contains("on")&&admTab=="games")renderAdm();
+  },function(){});
 
-    function listenOrders() {
-      const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
-      onSnapshot(q, (snap) => {
-        orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderAdminOrders();
-        updateKPIs();
-      });
-    }
+  db.collection("promos").onSnapshot(function(sn){
+    promos=sn.docs.map(function(d){return{id:d.id,code:d.data().code,pct:Number(d.data().pct)||0}});
+    if(document.getElementById("adp").classList.contains("on")&&admTab=="promos")renderAdm();
+  },function(){});
+}
 
-    function applyStoreSettingsUI() {
-      const lamp = document.getElementById("statusLamp");
-      const text = document.getElementById("statusText");
-      lamp.className = "lamp " + (storeSettings.lampColor || "green");
-      text.textContent = storeSettings.lampNote || "الموقع يعمل بكفاءة";
+function openAdm(){if(!isAdmin())return;closeAll();document.getElementById("adp").classList.add("on");
+if(!admUnsub)admUnsub=db.collection("orders").orderBy("createdAt","desc").limit(300).onSnapshot(function(sn){ADM=sn.docs.map(mapO);if(admTab=="orders")renderAdm()},function(){document.getElementById("adc").innerHTML='<div class="empty">'+t("eg")+'</div>'});renderAdm()}
+function setAdmTab(tb){admTab=tb;editDocId=null;renderAdm()}
+function setAF(f){admF=f;renderAdm()}
+function setSt(id,st){if(!isAdmin())return;db.collection("orders").doc(id).update({status:st}).then(function(){toast("✓")}).catch(function(){toast(t("eg"))})}
+function delAdmO(id){if(!isAdmin())return;db.collection("orders").doc(id).delete().then(function(){toast("✓")}).catch(function(){toast(t("eg"))})}
 
-      // Sync Admin Form inputs
-      document.getElementById("setLampColor").value = storeSettings.lampColor || "green";
-      document.getElementById("setLampNote").value = storeSettings.lampNote || "";
-      document.getElementById("setBannerActive").value = String(!!storeSettings.bannerActive);
-      document.getElementById("setBannerText").value = storeSettings.bannerText || "";
+async function syncDefaultGames(){
+  if(!isAdmin())return;
+  toast("...");
+  for(var i=0;i<DEFAULT_G.length;i++){
+    var x=DEFAULT_G[i];
+    await db.collection("games").add({name:x[0],platform:x[1],price:x[2],oldPrice:x[3]||null,grad:x[4],best:x[5]?1:0,img:x[6]||"",inStock:true,order:i+1});
+  }
+  toast("✅ تم تفعيل تعديل كل الألعاب");
+}
+function prevImg(u){
+  var b=document.getElementById("afPrev");if(!b)return;
+  if(!u){b.innerHTML="معاينة الصورة";return}
+  b.innerHTML='<img src="'+esc(u)+'" onerror="this.parentElement.textContent=\'⚠️ رابط الصورة غير صالح\'">';
+}
+function fillGameEdit(idx){
+  var g=G[idx];if(!g||!g[8])return;
+  editDocId=g[8];
+  renderAdm();
+  setTimeout(function(){
+    document.getElementById("afName").value=g[0];
+    document.getElementById("afPlat").value=g[1];
+    document.getElementById("afPrice").value=g[2];
+    document.getElementById("afOld").value=g[3]||"";
+    document.getElementById("afImg").value=g[6]||"";
+    document.getElementById("afBest").checked=!!g[5];
+    document.getElementById("afStock").value=(g[7]===0)?"0":"1";
+    prevImg(g[6]||"");
+    document.getElementById("adp").scrollTo({top:0,behavior:"smooth"});
+  },20);
+}
+async function saveGameAdm(){
+  if(!isAdmin())return;
+  var nm=document.getElementById("afName").value.trim();
+  var pl=document.getElementById("afPlat").value;
+  var pr=Number(document.getElementById("afPrice").value);
+  var oldP=Number(document.getElementById("afOld").value)||null;
+  var img=document.getElementById("afImg").value.trim();
+  var best=document.getElementById("afBest").checked?1:0;
+  var st=document.getElementById("afStock").value=="1";
+  if(!nm||!pr){toast(t("e1"));return}
+  if(!cloudGames)await syncDefaultGames();
+  var payload={name:nm,platform:pl,price:pr,oldPrice:oldP,img:img,best:best,inStock:st,grad:"#4f66d8,#2a9d8f"};
+  if(editDocId){
+    await db.collection("games").doc(editDocId).update(payload);
+    editDocId=null;
+  }else{
+    payload.order=G.length+1;
+    await db.collection("games").add(payload);
+  }
+  toast("✅ تم الحفظ");
+  renderAdm();
+}
+async function toggleGameStock(docId,cur){
+  if(!isAdmin()||!docId)return;
+  await db.collection("games").doc(docId).update({inStock:!cur});
+  toast(!cur?"✅ اللعبة متاحة الآن":"🚫 تم تحويلها إلى نفدت الكمية");
+}
+async function delGameAdm(docId){
+  if(!isAdmin()||!docId)return;
+  await db.collection("games").doc(docId).delete();
+  toast("✓");
+}
 
-      // Promo Banner
-      const banner = document.getElementById("promoBanner");
-      if (storeSettings.bannerActive && storeSettings.bannerText) {
-        banner.textContent = storeSettings.bannerText;
-        banner.classList.add("active");
-      } else {
-        banner.classList.remove("active");
-      }
+function onLampSel(){
+  var c=document.getElementById("afLamp").value;
+  var inp=document.getElementById("afLampNote");
+  if(c=="green")inp.value="الموقع يعمل بكفاءة ومفتوح للطلبات والدفع";
+  if(c=="yellow")inp.value="صيانة جزئية — الموقع يستقبل الطلبات";
+  if(c=="red")inp.value="صيانة كاملة — متوقف عن الطلبات والدفع";
+}
+async function saveSiteCfg(){
+  if(!isAdmin())return;
+  var data={
+    color:document.getElementById("afLamp").value,
+    note:document.getElementById("afLampNote").value.trim(),
+    annOn:document.getElementById("afAnnOn").checked,
+    annTxt:document.getElementById("afAnnTxt").value.trim()
+  };
+  await db.collection("settings").doc("store").set(data,{merge:true});
+  toast("✅ تم تحديث حالة الموقع فوراً");
+}
 
-      // Red Maintenance Mode checkout lock
-      const isRed = storeSettings.lampColor === "red";
-      document.getElementById("maintenanceBlockMsg").style.display = isRed ? "block" : "none";
-      document.getElementById("checkoutForm").style.display = isRed ? "none" : "block";
-    }
+async function addPromoAdm(){
+  if(!isAdmin())return;
+  var code=document.getElementById("afPCode").value.trim().toUpperCase();
+  var pct=Number(document.getElementById("afPPct").value);
+  if(!code||!pct){toast(t("e1"));return}
+  await db.collection("promos").doc(code).set({code:code,pct:pct});
+  toast("✅ تم إضافة الكود");
+  renderAdm();
+}
+async function delPromoAdm(id){
+  if(!isAdmin())return;
+  await db.collection("promos").doc(id).delete();
+  toast("✓");
+}
 
-    window.updateStatusNoteDefault = () => {
-      const color = document.getElementById("setLampColor").value;
-      const noteInput = document.getElementById("setLampNote");
-      if (color === "green") noteInput.value = "الموقع يعمل بكفاءة ومفتوح لاستقبال الطلبات والدفع";
-      if (color === "yellow") noteInput.value = "الموقع تحت الصيانة الجزئية ولكنه يستقبل الطلبات بشكل طبيعي";
-      if (color === "red") noteInput.value = "الموقع تحت الصيانة الكاملة ولا يستقبل طلبات أو دفع حالياً";
-    };
+function renderAdm(){if(!isAdmin())return;
+var nav='<div class="tabs" style="margin-bottom:14px">'
++'<button class="tab'+(admTab=="orders"?' on':'')+'" onclick="setAdmTab(\'orders\')">📦 الطلبات</button>'
++'<button class="tab'+(admTab=="games"?' on':'')+'" onclick="setAdmTab(\'games\')">🎮 الألعاب والصور</button>'
++'<button class="tab'+(admTab=="status"?' on':'')+'" onclick="setAdmTab(\'status\')">🚦 لمبة الحالة</button>'
++'<button class="tab'+(admTab=="promos"?' on':'')+'" onclick="setAdmTab(\'promos\')">🎟️ كوبونات الخصم</button>'
++'</div>';
 
-    window.saveStoreSettings = async () => {
-      if (!isAdmin) return;
-      const data = {
-        lampColor: document.getElementById("setLampColor").value,
-        lampNote: document.getElementById("setLampNote").value.trim(),
-        bannerActive: document.getElementById("setBannerActive").value === "true",
-        bannerText: document.getElementById("setBannerText").value.trim()
-      };
-      await setDoc(doc(db, "settings", "store"), data, { merge: true });
-      showToast("✅ تم تحديث حالة الموقع والشريط الإعلاني فوراً");
-    };
+if(admTab=="orders"){
+  var c=0,p=0,rev=0;ADM.forEach(function(o){if(o.st=="confirmed"){c++;rev+=o.tot}else p++});
+  var L=ADM.filter(function(o){return admF=="all"||(admF=="confirmed"?o.st=="confirmed":o.st!="confirmed")});
+  var h=nav+'<div style="display:flex;gap:10px;margin-bottom:14px"><div class="st"><b>'+p+'</b><span>'+t("pend")+'</span></div><div class="st"><b>'+c+'</b><span>'+t("conf2")+'</span></div><div class="st"><b>'+rev+' '+t("egp")+'</b><span>'+t("rev")+'</span></div></div>';
+  h+='<div class="tabs" style="margin-bottom:6px">'+[["all",t("all")],["pending",t("pend")],["confirmed",t("conf2")]].map(function(x){return '<button class="tab'+(x[0]==admF?' on':'')+'" onclick="setAF(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")+'</div>';
+  h+=L.length?L.map(function(o){
+    var cf=o.st=="confirmed";
+    var waTxt=encodeURIComponent("أهلاً "+(o.name||"")+"، تم تأكيد دفع طلبك #"+o.id+" من YOYO STORE بقيمة "+o.tot+" ج.م.");
+    return '<div class="oc"><div style="display:flex;justify-content:space-between"><b dir="ltr">#'+esc(o.id)+'</b><span style="color:var(--mut);font-size:13px">'+fd(o.d)+'</span></div><div style="margin-top:6px"><b>'+esc(o.name||"-")+'</b>'+(o.uid=="guest"?' <span class="chip" style="font-size:11px;padding:2px 8px">زائر</span>':'')+'</div>'+o.it.map(il).join("")+'<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:14px"><span>'+t("pmn")+': '+esc(o.pm)+'</span><b style="color:var(--acc)">'+o.tot+' '+t("egp")+'</b></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap"><span style="font-size:13px">'+(cf?t("conf"):'\u23f3 '+t("pend"))+'</span><div style="display:flex;gap:8px;align-items:center"><a class="hb" style="text-decoration:none" href="https://wa.me/?text='+waTxt+'" target="_blank">💬</a><button class="link" style="color:#e5484d;font-size:13px" onclick="delAdmO(\''+o.docId+'\')">'+t("cancel")+'</button><button class="hb'+(cf?'':' p')+'" onclick="setSt(\''+o.docId+'\',\''+(cf?'pending':'confirmed')+'\')">'+(cf?t("ubtn"):t("cbtn"))+'</button></div></div></div>';
+  }).join(""):'<div class="empty">'+t("noo")+'</div>';
+  document.getElementById("adc").innerHTML=h;
+  return;
+}
 
-    // Fallback SVG Cover if an external image URL fails
-    window.handleImgError = (imgEl, title) => {
-      imgEl.onerror = null;
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="215">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
-        <rect width="100%" height="100%" fill="url(#g)"/>
-        <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-weight="bold" font-size="20">${title}</text>
-      </svg>`;
-      imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    };
+if(admTab=="games"){
+  var h=nav;
+  if(!cloudGames){
+    h+='<div class="af-box" style="text-align:center"><div style="font-size:13px;margin-bottom:8px">لتعديل صور وأسعار الألعاب الحالية أو تغيير حالتها إلى نفدت، فعّل المزامنة السحابية بضغطة واحدة:</div><button class="hb p" onclick="syncDefaultGames()">☁️ تفعيل تعديل الألعاب الحالية</button></div>';
+  }
+  h+='<div class="af-box"><b>'+(editDocId?'✏️ تعديل لعبة':'➕ إضافة لعبة جديدة')+'</b>'
+  +'<div class="af-row"><div><label>اسم اللعبة</label><input id="afName" class="af-inp" placeholder="Red Dead Redemption 2"></div>'
+  +'<div><label>المنصة</label><select id="afPlat" class="af-inp"><option value="PS5">PS5</option><option value="PS4">PS4</option><option value="PC">PC</option></select></div></div>'
+  +'<div class="af-row"><div><label>السعر (ج.م)</label><input id="afPrice" type="number" class="af-inp" placeholder="700"></div>'
+  +'<div><label>السعر قبل الخصم (اختياري)</label><input id="afOld" type="number" class="af-inp" placeholder="1000"></div></div>'
+  +'<label>رابط صورة اللعبة المباشر (URL)</label><input id="afImg" class="af-inp" dir="ltr" placeholder="https://..." oninput="prevImg(this.value)">'
+  +'<div class="img-prev" id="afPrev">معاينة الصورة</div>'
+  +'<div class="af-row" style="margin-top:8px;align-items:center"><div><label>حالة التوفر</label><select id="afStock" class="af-inp"><option value="1">✅ متاحة للبيع</option><option value="0">🚫 غير متاحة / نفدت الكمية</option></select></div>'
+  +'<div style="padding-top:22px"><label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer"><input type="checkbox" id="afBest"> 🔥 ضمن الأكثر مبيعاً</label></div></div>'
+  +'<div style="display:flex;gap:8px;margin-top:12px"><button class="hb p" style="flex:1" onclick="saveGameAdm()">💾 حفظ اللعبة</button>'+(editDocId?'<button class="hb" onclick="editDocId=null;renderAdm()">إلغاء</button>':'')+'</div></div>';
 
-    window.setFilter = (platform, btn) => {
-      activeFilter = platform;
-      document.querySelectorAll("#platformTabs .tab").forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-      renderGames();
-    };
+  h+='<div style="margin-top:14px"><b>قائمة الألعاب ('+G.length+')</b></div>';
+  h+=G.map(function(g,idx){
+    var avail=(g[7]===undefined||g[7]===1||g[7]===true);
+    var docId=g[8];
+    return '<div class="oc" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
+    +'<div><b dir="ltr">'+esc(g[0])+'</b> <span class="chip" style="font-size:11px;padding:1px 7px">'+esc(g[1])+'</span>'
+    +'<div style="font-size:13px;color:var(--mut);margin-top:3px"><b style="color:var(--acc)">'+g[2]+' '+t("egp")+'</b> • '+(avail?'<span style="color:#10b981">متاحة</span>':'<span style="color:#ef4444">نفدت الكمية</span>')+'</div></div>'
+    +(docId?'<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="hb" onclick="fillGameEdit('+idx+')">✏️ تعديل</button><button class="hb" onclick="toggleGameStock(\''+docId+'\','+avail+')">'+(avail?'🚫 نفدت':'✅ إتاحة')+'</button><button class="hb" style="color:#e5484d" onclick="delGameAdm(\''+docId+'\')">🗑</button></div>':'<span style="font-size:12px;color:var(--mut)">فعّل المزامنة للتعديل</span>')
+    +'</div>';
+  }).join("");
+  document.getElementById("adc").innerHTML=h;
+  return;
+}
 
-    window.renderGames = () => {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filtered = games.filter(g => {
-        const matchPlatform = activeFilter === "ALL" || g.platform === activeFilter;
-        const matchQuery = !q || g.name.toLowerCase().includes(q);
-        return matchPlatform && matchQuery;
-      });
+if(admTab=="status"){
+  var h=nav+'<div class="af-box"><b>🚦 التحكم في لمبة حالة الموقع (تظهر أعلى الهيدر)</b>'
+  +'<label>لون اللمبة وحالة الموقع</label>'
+  +'<select id="afLamp" class="af-inp" onchange="onLampSel()">'
+  +'<option value="green"'+(siteCfg.color=="green"?' selected':'')+'>🟢 أخضر — الموقع يعمل بكفاءة ومفتوح للطلبات والدفع</option>'
+  +'<option value="yellow"'+(siteCfg.color=="yellow"?' selected':'')+'>🟡 أصفر — صيانة جزئية (الموقع يستقبل الطلبات)</option>'
+  +'<option value="red"'+(siteCfg.color=="red"?' selected':'')+'>🔴 أحمر — صيانة كاملة (لا يستقبل طلبات ولا دفع)</option>'
+  +'</select>'
+  +'<label>الملاحظة التوضيحية الصغيرة بجانب اللمبة</label>'
+  +'<input id="afLampNote" class="af-inp" value="'+esc(siteCfg.note||"الموقع يعمل بكفاءة ومفتوح للطلبات والدفع")+'">'
+  +'<hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">'
+  +'<b>📢 شريط إعلانات علوي (اختياري)</b>'
+  +'<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="afAnnOn"'+(siteCfg.annOn?' checked':'')+'> إظهار الشريط الإعلاني أعلى الموقع</label>'
+  +'<input id="afAnnTxt" class="af-inp" placeholder="مثال: 🔥 خصم 10% لفترة محدودة بكود YOYO10" value="'+esc(siteCfg.annTxt||"")+'">'
+  +'<button class="hb p" style="width:100%;margin-top:12px" onclick="saveSiteCfg()">💾 حفظ وتطبيق الحالة الآن</button></div>';
+  document.getElementById("adc").innerHTML=h;
+  return;
+}
 
-      const grid = document.getElementById("gamesGrid");
-      grid.innerHTML = filtered.map(g => {
-        const inStock = g.inStock !== false;
-        const hasDiscount = g.oldPrice && Number(g.oldPrice) > Number(g.price);
-        const discountPct = hasDiscount ? Math.round(((g.oldPrice - g.price) / g.oldPrice) * 100) : 0;
+if(admTab=="promos"){
+  var h=nav+'<div class="af-box"><b>🎟️ إضافة كود خصم</b>'
+  +'<div class="af-row"><div><label>الكود</label><input id="afPCode" class="af-inp" dir="ltr" placeholder="YOYO10"></div>'
+  +'<div><label>نسبة الخصم (%)</label><input id="afPPct" type="number" class="af-inp" placeholder="10"></div></div>'
+  +'<button class="hb p" style="width:100%;margin-top:10px" onclick="addPromoAdm()">➕ إضافة الكود</button></div>';
+  h+=promos.map(function(p){return '<div class="oc" style="display:flex;justify-content:space-between;align-items:center"><div><b dir="ltr">'+esc(p.code)+'</b> — خصم <b style="color:var(--acc)">'+p.pct+'%</b></div><button class="link" style="color:#e5484d" onclick="delPromoAdm(\''+p.id+'\')">حذف</button></div>'}).join("");
+  document.getElementById("adc").innerHTML=h;
+}
+}
 
-        return `
-          <div class="game-card ${inStock ? "" : "sold-out"}">
-            <div class="cover-wrap">
-              <img src="${g.img || ""}" alt="${g.name}" loading="lazy" onerror="handleImgError(this, '${g.name.replace(/'/g, "")}')" />
-              <span class="platform-badge">${g.platform}</span>
-              ${hasDiscount && inStock ? `<span class="discount-badge">-${discountPct}%</span>` : ""}
-              ${!inStock ? `<div class="soldout-overlay"><span class="soldout-tag">🚫 نفدت الكمية</span></div>` : ""}
-            </div>
-            <div class="card-body">
-              <div class="game-title">${g.name}</div>
-              <div class="price-row">
-                <span class="price-now">${g.price} ج.م</span>
-                ${hasDiscount ? `<span class="price-old">${g.oldPrice} ج.م</span>` : ""}
-              </div>
-              ${inStock
-                ? `<button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addToCart('${g.id}')">➕ أضف للسلة</button>`
-                : `<button class="btn btn-danger" style="width:100%; justify-content:center; cursor:not-allowed;" disabled>غير متاحة حالياً</button>`
-              }
-            </div>
-          </div>
-        `;
-      }).join("");
-    };
-
-    // Cart Logic
-    window.addToCart = (gameId) => {
-      const game = games.find(g => g.id === gameId);
-      if (!game || game.inStock === false) return;
-      const existing = cart.find(i => i.id === gameId);
-      if (existing) existing.qty += 1;
-      else cart.push({ id: game.id, name: game.name, platform: game.platform, price: Number(game.price), qty: 1 });
-      saveCart();
-      showToast(`✅ تمت إضافة ${game.name} للسلة`);
-    };
-
-    window.removeFromCart = (idx) => {
-      cart.splice(idx, 1);
-      saveCart();
-    };
-
-    function saveCart() {
-      localStorage.setItem("yoyo_cart", JSON.stringify(cart));
-      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
-      renderCart();
-    }
-
-    window.applyPromo = () => {
-      const code = document.getElementById("promoInput").value.trim().toUpperCase();
-      const found = promos.find(p => p.code === code);
-      if (!found) {
-        appliedPromo = null;
-        document.getElementById("discountNote").textContent = "❌ كود الخصم غير صحيح أو منتهي";
-        document.getElementById("discountNote").style.color = "var(--red)";
-      } else {
-        appliedPromo = found;
-        document.getElementById("discountNote").textContent = `🎉 تم تطبيق خصم ${found.percent}% بكود ${found.code}`;
-        document.getElementById("discountNote").style.color = "var(--green)";
-      }
-      renderCart();
-    };
-
-    function renderCart() {
-      const list = document.getElementById("cartItemsList");
-      if (!cart.length) {
-        list.innerHTML = `<p style="color:var(--muted); text-align:center; padding:12px;">السلة فارغة حالياً</p>`;
-        document.getElementById("cartTotal").textContent = "0";
-        return;
-      }
-      let subtotal = 0;
-      list.innerHTML = cart.map((item, idx) => {
-        subtotal += item.price * item.qty;
-        return `
-          <div class="admin-item">
-            <div>
-              <strong>${item.name}</strong> <span style="color:var(--accent); font-size:0.8rem;">(${item.platform})</span>
-              <div style="font-size:0.82rem; color:var(--muted);">${item.price} ج.م × ${item.qty}</div>
-            </div>
-            <button class="btn btn-danger btn-sm" onclick="removeFromCart(${idx})">حذف</button>
-          </div>
-        `;
-      }).join("");
-
-      let total = subtotal;
-      if (appliedPromo) {
-        total = Math.max(0, Math.round(subtotal * (1 - appliedPromo.percent / 100)));
-      }
-      document.getElementById("cartTotal").textContent = total;
-    }
-
-    window.submitOrder = async (e) => {
-      e.preventDefault();
-      if (storeSettings.lampColor === "red") return showToast("🔴 الموقع تحت الصيانة حالياً");
-      if (!cart.length) return showToast("⚠️ السلة فارغة!");
-
-      const total = Number(document.getElementById("cartTotal").textContent);
-      const orderData = {
-        uid: currentUser ? currentUser.uid : "guest",
-        customerName: document.getElementById("custName").value.trim() || "زائر",
-        phone: document.getElementById("custPhone").value.trim(),
-        paymentMethod: document.getElementById("payMethod").value,
-        transferRef: document.getElementById("transferRef").value.trim(),
-        items: cart,
-        promoCode: appliedPromo ? appliedPromo.code : null,
-        total,
-        status: "pending",
-        createdAt: serverTimestamp()
-      };
-
-      await addDoc(collection(db, "orders"), orderData);
-      cart = [];
-      appliedPromo = null;
-      saveCart();
-      document.getElementById("checkoutForm").reset();
-      closeModal("cartModal");
-      showToast("🎉 تم استلام طلبك بنجاح! سيتم مراجعة التحويل وإرسال اللعبة على الواتساب.");
-    };
-
-    // Admin Games Management
-    window.previewGameImg = (url) => {
-      const box = document.getElementById("gImgPreviewBox");
-      if (!url) {
-        box.innerHTML = `<span style="font-size:0.8rem; color:var(--muted);">معاينة صورة الغلاف ستظهر هنا</span>`;
-        return;
-      }
-      box.innerHTML = `<img src="${url}" onerror="this.parentElement.innerHTML='<span style=color:#ef4444;font-size:0.8rem;>⚠️ الرابط لا يعرض صورة صالحة</span>'" />`;
-    };
-
-    window.syncDefaultGamesToCloud = async () => {
-      if (!isAdmin) return;
-      for (const g of DEFAULT_GAMES) {
-        await setDoc(doc(db, "games", g.id), {
-          name: g.name, platform: g.platform, price: g.price,
-          oldPrice: g.oldPrice || 0, img: g.img, inStock: g.inStock
-        }, { merge: true });
-      }
-      showToast("☁️ تم رفع ومزامنة كل الألعاب الافتراضية لقاعدة البيانات");
-    };
-
-    window.saveGame = async () => {
-      if (!isAdmin) return;
-      const name = document.getElementById("gName").value.trim();
-      const price = Number(document.getElementById("gPrice").value);
-      if (!name || !price) return showToast("⚠️ اكتب اسم اللعبة والسعر");
-
-      const id = document.getElementById("editGameId").value || name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
-      const data = {
-        name,
-        platform: document.getElementById("gPlatform").value,
-        price,
-        oldPrice: Number(document.getElementById("gOldPrice").value) || 0,
-        img: document.getElementById("gImg").value.trim(),
-        inStock: document.getElementById("gInStock").value === "true"
-      };
-
-      if (!cloudGamesLoaded) await syncDefaultGamesToCloud();
-      await setDoc(doc(db, "games", id), data, { merge: true });
-      resetGameForm();
-      showToast("✅ تم حفظ اللعبة وتحديث المتجر");
-    };
-
-    window.editGame = (id) => {
-      const g = games.find(x => x.id === id);
-      if (!g) return;
-      document.getElementById("editGameId").value = g.id;
-      document.getElementById("gName").value = g.name;
-      document.getElementById("gPlatform").value = g.platform;
-      document.getElementById("gPrice").value = g.price;
-      document.getElementById("gOldPrice").value = g.oldPrice || "";
-      document.getElementById("gImg").value = g.img || "";
-      document.getElementById("gInStock").value = String(g.inStock !== false);
-      previewGameImg(g.img || "");
-      document.getElementById("secGames").scrollIntoView({ behavior: "smooth" });
-      showToast(`✏️ جاري تعديل: ${g.name}`);
-    };
-
-    window.toggleStock = async (id, currentStock) => {
-      if (!isAdmin) return;
-      if (!cloudGamesLoaded) await syncDefaultGamesToCloud();
-      await updateDoc(doc(db, "games", id), { inStock: !currentStock });
-      showToast(!currentStock ? "✅ تم تفعيل توفر اللعبة" : "🚫 تم تحويل اللعبة إلى نفدت الكمية");
-    };
-
-    window.deleteGame = async (id) => {
-      if (!isAdmin || !confirm("متأكد من حذف اللعبة نهائياً؟")) return;
-      if (!cloudGamesLoaded) await syncDefaultGamesToCloud();
-      await deleteDoc(doc(db, "games", id));
-      showToast("🗑️ تم حذف اللعبة");
-    };
-
-    window.resetGameForm = () => {
-      document.getElementById("editGameId").value = "";
-      document.getElementById("gName").value = "";
-      document.getElementById("gPrice").value = "";
-      document.getElementById("gOldPrice").value = "";
-      document.getElementById("gImg").value = "";
-      document.getElementById("gInStock").value = "true";
-      previewGameImg("");
-    };
-
-    function renderAdminGames() {
-      const box = document.getElementById("adminGamesList");
-      box.innerHTML = games.map(g => {
-        const inStock = g.inStock !== false;
-        return `
-          <div class="admin-item">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <img src="${g.img || ""}" style="width:54px; height:36px; object-fit:cover; border-radius:6px;" onerror="this.style.display='none'" />
-              <div>
-                <strong>${g.name}</strong> <span style="color:var(--accent); font-size:0.8rem;">[${g.platform}]</span>
-                <div style="font-size:0.82rem; color:var(--muted);">
-                  السعر: <strong style="color:#fff;">${g.price} ج.م</strong> • الحالة: ${inStock ? '<span style="color:var(--green);">متاحة</span>' : '<span style="color:var(--red);">نفدت</span>'}
-                </div>
-              </div>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-outline btn-sm" onclick="editGame('${g.id}')">✏️ تعديل</button>
-              <button class="btn ${inStock ? "btn-warning" : "btn-success"} btn-sm" onclick="toggleStock('${g.id}', ${inStock})">
-                ${inStock ? "🚫 نفدت" : "✅ إتاحة"}
-              </button>
-              <button class="btn btn-danger btn-sm" onclick="deleteGame('${g.id}')">🗑️</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // Admin Orders Management
-    function renderAdminOrders() {
-      document.getElementById("ordersCountBadge").textContent = orders.length;
-      const box = document.getElementById("adminOrdersList");
-      if (!orders.length) {
-        box.innerHTML = `<p style="color:var(--muted); text-align:center;">لا توجد طلبات حتى الآن</p>`;
-        return;
-      }
-      box.innerHTML = orders.map(o => {
-        const itemsTxt = (o.items || []).map(i => `${i.name} (${i.platform}) ×${i.qty}`).join(" + ");
-        const waPhone = (o.phone || "").replace(/^0/, "20");
-        const waMsg = encodeURIComponent(`أهلاً ${o.customerName}، تم تأكيد دفع طلبك من YOYO STORE بقيمة ${o.total} ج.م (${itemsTxt}).`);
-        return `
-          <div class="admin-item" style="align-items:flex-start;">
-            <div style="flex:1; min-width:230px;">
-              <div>
-                <strong>${o.customerName}</strong> • <span style="color:var(--accent);">${o.phone}</span>
-                <span style="margin-right:8px; padding:2px 8px; border-radius:6px; font-size:0.75rem; background:${o.status === 'confirmed' ? 'rgba(16,185,129,0.2)' : 'rgba(245,158,11,0.2)'}; color:${o.status === 'confirmed' ? '#6ee7b7' : '#fcd34d'};">
-                  ${o.status === "confirmed" ? "✅ مؤكد" : o.status === "cancelled" ? "❌ ملغي" : "⏳ قيد المراجعة"}
-                </span>
-              </div>
-              <div style="font-size:0.84rem; margin-top:4px;">🎮 ${itemsTxt}</div>
-              <div style="font-size:0.82rem; color:var(--muted); margin-top:3px;">
-                💳 ${o.paymentMethod} | مرجع: <strong>${o.transferRef}</strong> | الإجمالي: <strong style="color:var(--accent);">${o.total} ج.م</strong>
-              </div>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-success btn-sm" onclick="setOrderStatus('${o.id}', 'confirmed')">✅ تأكيد الدفع</button>
-              <a class="btn btn-outline btn-sm" href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank">💬 واتساب</a>
-              <button class="btn btn-danger btn-sm" onclick="deleteOrder('${o.id}')">🗑️</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    window.setOrderStatus = async (id, status) => {
-      await updateDoc(doc(db, "orders", id), { status });
-      showToast("✅ تم تحديث حالة الطلب");
-    };
-
-    window.deleteOrder = async (id) => {
-      if (!confirm("حذف الطلب نهائياً؟")) return;
-      await deleteDoc(doc(db, "orders", id));
-      showToast("🗑️ تم حذف الطلب");
-    };
-
-    // Promos Management
-    window.addPromoCode = async () => {
-      const code = document.getElementById("pCode").value.trim().toUpperCase();
-      const percent = Number(document.getElementById("pPercent").value);
-      if (!code || !percent) return showToast("⚠️ اكتب الكود ونسبة الخصم");
-      await setDoc(doc(db, "promos", code), { code, percent });
-      document.getElementById("pCode").value = "";
-      document.getElementById("pPercent").value = "";
-      showToast(`🎟️ تم إنشاء كود ${code} بخصم ${percent}%`);
-    };
-
-    window.deletePromo = async (id) => {
-      await deleteDoc(doc(db, "promos", id));
-      showToast("🗑️ تم حذف الكود");
-    };
-
-    function renderAdminPromos() {
-      document.getElementById("adminPromosList").innerHTML = promos.map(p => `
-        <div class="admin-item">
-          <div><strong>${p.code}</strong> — خصم <span style="color:var(--green);">${p.percent}%</span></div>
-          <button class="btn btn-danger btn-sm" onclick="deletePromo('${p.id}')">حذف</button>
-        </div>
-      `).join("");
-    }
-
-    function updateKPIs() {
-      const confirmedRev = orders.filter(o => o.status === "confirmed").reduce((s, o) => s + Number(o.total || 0), 0);
-      const pendingCnt = orders.filter(o => o.status === "pending").length;
-      const availCnt = games.filter(g => g.inStock !== false).length;
-      const soldOutCnt = games.filter(g => g.inStock === false).length;
-
-      document.getElementById("kpiRevenue").textContent = confirmedRev;
-      document.getElementById("kpiPending").textContent = pendingCnt;
-      document.getElementById("kpiAvailable").textContent = availCnt;
-      document.getElementById("kpiSoldOut").textContent = soldOutCnt;
-    }
-
-    // Auth & UI Helpers
-    window.handleAuthClick = async () => {
-      if (!auth) return showToast("⚠️ تأكد من وضع بيانات firebaseConfig أولاً");
-      if (currentUser) {
-        await signOut(auth);
-        showToast("تم تسجيل الخروج");
-      } else {
-        await signInWithPopup(auth, new GoogleAuthProvider());
-      }
-    };
-
-    window.openModal = (id) => {
-      document.getElementById(id).classList.add("open");
-      if (id === "cartModal") renderCart();
-    };
-    window.closeModal = (id) => document.getElementById(id).classList.remove("open");
-
-    window.switchAdminTab = (secId, btn) => {
-      document.querySelectorAll(".admin-section").forEach(s => s.classList.remove("active"));
-      document.querySelectorAll(".admin-tabs .tab").forEach(t => t.classList.remove("active"));
-      document.getElementById(secId).classList.add("active");
-      btn.classList.add("active");
-    };
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.style.display = "none", 3200);
-    }
-
-    // Initial render
-    renderGames();
-    saveCart();
-  </script>
+if(useFB)auth.onAuthStateChanged(function(u){if(ordUnsub){ordUnsub();ordUnsub=null}if(admUnsub){admUnsub();admUnsub=null}ORD=[];ADM=[];
+if(!u){user=null;acctUI();return}
+fbUser(u);
+ordUnsub=db.collection("orders").where("uid","==",u.uid).onSnapshot(function(sn){ORD=sn.docs.map(mapO).sort(function(a,b){return b.d-a.d});if(document.getElementById("ap").classList.contains("on"))renderAcct()},function(){});
+if(document.getElementById("modal").classList.contains("on")){closeAll();toast(t("hi")+" "+user.name)}});
+try{var u=ls("yy_user");if(u&&!useFB)user=JSON.parse(u)}catch(e){}
+setLang(ls("yy_lang")||"ar");if(location.hash=="#login"&&!user)openModal("login");window.addEventListener("hashchange",function(){if(location.hash=="#login"&&!user)openModal("login");else if(location.hash!="#login")document.getElementById("modal").classList.remove("on")});
+</script>
 </body>
 </html>
